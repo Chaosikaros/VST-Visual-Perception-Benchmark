@@ -1,6 +1,6 @@
 # VST Visual Perception Benchmark
 
-[![arXiv](https://img.shields.io/badge/arXiv-2601.02805-b31b1b.svg)](https://arxiv.org/abs/2601.02805) [Jump to Citation](#citation)
+[![IEEE ISMAR 2026](https://img.shields.io/badge/IEEE-ISMAR%202026-00629B.svg)](https://ieeexplore.ieee.org/abstract/document/11764916) [Jump to Citation](#citation)
 
 A low-cost, accessible framework for measuring and comparing the visual perception performance of Video See-Through (VST) head-mounted displays (HMDs) against natural human vision.
 
@@ -220,17 +220,17 @@ Contributions are welcome! Please feel free to submit issues or pull requests to
 
 ## Citation
 
-If you find this benchmark useful for your research, please cite our paper:
+Jialin Wang, Songming Ping, Kemu Xu, Yue Li, and Hai-Ning Liang. [The Perceptual Cost of Passthrough: How Video See-Through HMDs Degrade Human Visual Perception of Acuity, Contrast, and Color](https://ieeexplore.ieee.org/abstract/document/11764916). *2026 IEEE International Symposium on Mixed and Augmented Reality (ISMAR)*, pp. 777–787. [DOI 10.1109/ISMAR70079.2026.00088](https://doi.org/10.1109/ISMAR70079.2026.00088).
 
 ```bibtex
-@misc{wang2026perceptualcostpassthroughvideo,
-      title={The Perceptual Cost of Passthrough: How Video See-Through HMDs Degrade Human Visual Perception of Acuity, Contrast, and Color}, 
-      author={Jialin Wang and Songming Ping and Kemu Xu and Yue Li and Hai-Ning Liang},
-      year={2026},
-      eprint={2601.02805},
-      archivePrefix={arXiv},
-      primaryClass={cs.HC},
-      url={https://arxiv.org/abs/2601.02805}, 
+@INPROCEEDINGS{11764916,
+  author    = {Wang, Jialin and Ping, Songming and Xu, Kemu and Li, Yue and Liang, Hai-Ning},
+  booktitle = {2026 IEEE International Symposium on Mixed and Augmented Reality (ISMAR)},
+  title     = {The Perceptual Cost of Passthrough: How Video See-Through HMDs Degrade Human Visual Perception of Acuity, Contrast, and Color},
+  year      = {2026},
+  pages     = {777-787},
+  keywords  = {Color;Lighting;Sensitivity;Testing;Visual systems;Visualization;Printing;Displays;Cameras;Eyes;Video See-through;Visual Acuity;Contrast Sensitivity;Color Vision;Head-mounted Display},
+  doi       = {10.1109/ISMAR70079.2026.00088}
 }
 ```
 
