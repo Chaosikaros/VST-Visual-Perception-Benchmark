@@ -2,6 +2,8 @@
 
 [![IEEE ISMAR 2026](https://img.shields.io/badge/IEEE-ISMAR%202026-00629B.svg)](https://ieeexplore.ieee.org/abstract/document/11764916) [Jump to Citation](#citation)
 
+**Videos** · [Bilibili (中文版)](https://www.bilibili.com/video/BV1pz1tzJE2J) · [YouTube (English)](https://www.youtube.com/watch?v=ystNfjcoxQo)
+
 A low-cost, accessible framework for measuring and comparing the visual perception performance of Video See-Through (VST) head-mounted displays (HMDs) against natural human vision.
 
 ## Overview
