@@ -10,9 +10,9 @@ const url=process.env.VST_URL||'http://127.0.0.1:8000/';
     try{await p.goto(url);assert.deepEqual(errors,[]);assert.equal(await p.locator('[data-a=setup]').count(),3);}finally{await c.close();}
    }));
   }
-  const p=await b.newPage();await p.route('**/data/palette.js',r=>r.abort());
+  const p=await b.newPage(),palette=url=>url.pathname.endsWith('/data/palette.js');await p.route(palette,r=>r.abort());
   await p.goto(url);assert(await p.locator('#retry').isVisible());assert.equal(await p.locator('[data-a=setup]').count(),0);
-  await p.unroute('**/data/palette.js');await p.locator('#retry').click();await p.locator('[data-a=setup]').first().waitFor();
+  await p.unroute(palette);await p.locator('#retry').click();await p.locator('[data-a=setup]').first().waitFor();
   assert.equal(await p.locator('#startup').count(),0);console.log('10 simultaneous cold loads in 5 pairs passed. Missing asset and retry passed.');
  }finally{await b.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

@@ -27,6 +27,7 @@ jobs:
         run: |
           node --test web/tests/core.test.cjs
           python3 web/tools/build_reference.py --check
+          python3 web/tools/version_assets.py --check
       - name: Prepare the static site
         run: |
           mkdir -p _site/web/data

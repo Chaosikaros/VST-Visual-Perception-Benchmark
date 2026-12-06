@@ -10,6 +10,8 @@
 
 The deployment contains the browser app, its bundled reference data and license notices. The Unity project, local test recordings and browser verification tools stay outside the site. Participant responses stay on the device that ran the test.
 
+After editing a bundled script or stylesheet, run `python web/tools/version_assets.py` and commit the updated `web/index.html`. Each changed file gets a new URL so browsers can load the matching version when they next open the updated page. The Pages workflow checks these URLs before publishing.
+
 ## Open it on a phone
 
 Place the phone and computer on the same trusted Wi-Fi. From the repository root, run
