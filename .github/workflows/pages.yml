@@ -38,7 +38,7 @@ jobs:
           <!doctype html>
           <html lang="en"><head><meta charset="utf-8"><title>VST Lab</title>
           <meta http-equiv="refresh" content="0; url=./web/"></head>
-          <body><a href="./web/">Open VST Lab</a></body></html>
+          <body><a href="./web/">Open VST Lab</a> · <a href="https://github.com/Chaosikaros/VST-Visual-Perception-Benchmark">GitHub</a></body></html>
           HTML
       - uses: actions/upload-pages-artifact@v4
         with:

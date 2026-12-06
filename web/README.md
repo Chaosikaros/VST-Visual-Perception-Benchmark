@@ -50,6 +50,8 @@ The study used a Pixel 3 XL at 100% brightness for acuity and contrast, and a ca
 
 The results page overlays the current score on four boxplots for the selected lighting group. All distributions come from [Dataset/summary.csv](../Dataset/summary.csv). See the [data notes](data/README.md) for source mapping and boxplot conventions. The two lighting groups are independent. The “My results” page keeps completed runs and the report lists previous runs with matching recorded settings when available.
 
+In **My results**, tick individual records or **Select all**, choose a format and click **Export selected**. CSV combines trial and tray-order rows with a run ID. JSON keeps a full record for each run. The ZIP contains one PNG report per run in the current language. Each batch report uses that run’s default study comparison. Open a single report to export a different comparison. **Delete selected** asks you to confirm the count before permanently removing those records from this browser.
+
 The leaderboard inserts the current score among the 12 observations of one selected device and light condition. Rank equals one plus the count of strictly better observations. It uses unrounded scores and assigns the same place to ties. A completed, in-range result therefore has a rank out of 13. Changing the reference selectors changes the comparison and leaves the recorded run intact. For unmeasured lighting the chart initially shows the normal-light group. For a custom headset the default device reference is naked eye. The report flags mismatched conditions. This small study reference does not represent a global user ranking or a clinical norm. The app marks contrast ranks from uncalibrated screens as approximate. Even with a meter, interpreting the rank requires comparable physical testing conditions.
 
 - **PNG** captures the result, interpretation, selected comparison, rank and chart in the active language.
@@ -66,6 +68,8 @@ python web/tools/build_reference.py --check
 ```
 
 For the optional browser regression check, run `node web/tools/check_ui.cjs` with Playwright available to Node and Chrome installed. It opens the local file, checks both card orientations, exercises all four hue trays on desktop and mobile viewports, and verifies all three downloads. Run `node web/tools/check_contrast_ui.cjs` to exercise both photometry modes, rendered letter gray levels and exports. Set `VST_URL` to test a running server instead.
+
+Use `node web/tools/check_history_ui.cjs` to check batch selection, downloads and deletion. Use `node web/tools/check_letters_ui.cjs` to check the letter edges and displayed gray values at six device pixel ratios, including fractional scaling.
 
 To record the entire benchmark in English on desktop and in Chinese on an emulated touch device, run the preview server, set `VST_URL` to its address, then run the following commands. The recorder uses a temporary browser profile for each device. It submits simulated responses and luminance readings, saves all downloads and checks the reports. The export check requires Pillow. Packaging requires FFmpeg and ffprobe.
 

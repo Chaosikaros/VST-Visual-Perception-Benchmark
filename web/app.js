@@ -24,7 +24,7 @@ const btn=(action,label,cls='btn',value='',extra='')=>`<button type="button" cla
 const opt=(v,label,current)=>`<option value="${chars(v)}" ${v===current?'selected':''}>${chars(label)}</option>`;
 const optE=(px=60,dir='right')=>`<svg aria-hidden="true" class="optotype" width="${px}" height="${px}" viewBox="0 0 5 5" style="transform:rotate(${({right:0,down:90,left:180,up:270})[dir]}deg)"><path d="M0 0h5v1H1v1h4v1H1v1h4v1H0z"/></svg>`;
 const bar=(en,zh)=>`<div class="eyebrow">${t(en,zh)}</div>`;
-function goto(p,focus=true){screenPage=p;render();if(focus){scrollTo(0,0);main.focus({preventScroll:true});}}
+function goto(p,focus=true){if(screenPage==='history'&&p!=='history')resetHistory();screenPage=p;render();if(focus){scrollTo(0,0);main.focus({preventScroll:true});}}
 function navigate(p){
   if(screenPage==='run'&&!confirm(t('Leave this test? Responses from this unfinished run will be discarded.','离开测试？本轮未完成的作答将被舍弃。')))return;
   wip=null;warn='';goto(p);
@@ -42,13 +42,14 @@ function render(){
   select('#foot').innerHTML=`<div class="wrap footer"><span>VST Lab <span aria-hidden="true">/</span> ${t('Visual perception benchmark','视觉感知基准测试')}</span><span>${t('Research use','研究用途')} · <a href="https://doi.org/10.1109/ISMAR70079.2026.00088" target="_blank" rel="noreferrer">ISMAR 2026</a></span></div>`;
   main.innerHTML=({home:homeView,setup:setupView,run:runView,history:historyView,reference:referenceView,report:reportView})[screenPage]();
   if(screenPage==='setup')syncCardFrame();
+  if(screenPage==='history')syncHistoryControls();
   if(screenPage==='run'&&test==='color')refreshSelection();
   if(screenPage==='report'||screenPage==='reference')drawChart();
 }
 document.addEventListener('click',async e=>{
   const el=e.target.closest('button[data-a]');if(!el||el.disabled)return;
   const a=el.dataset.a,v=el.dataset.v;
-  if(a==='lang'){lang=v;write('lang',lang);render();return;}
+  if(a==='lang'){if(screenPage==='history')resetHistory(false);lang=v;write('lang',lang);render();return;}
   if(a==='nav'){navigate(v);return;}
   if(a==='setup'){startSetup(v);return;}
   if(screenPage==='setup')handleSetup(a,v);
@@ -60,6 +61,7 @@ document.addEventListener('input',e=>{
   if(screenPage==='run'&&e.target.id==='letters-input'&&wip)wip.input=e.target.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,2);
 });
 document.addEventListener('change',e=>{
+  if(screenPage==='history')historyChange(e.target);
   if(screenPage==='setup' && e.target.dataset.check){checks[e.target.dataset.check]=e.target.checked;const next=select('#next');if(next)next.disabled=!checks[e.target.dataset.check];}
   if(screenPage==='report'||screenPage==='reference'){
     if(e.target.id==='refLight')refLight=e.target.value;
@@ -91,5 +93,14 @@ function checkScale(){
 window.addEventListener('resize',()=>{if(screenPage==='setup')syncCardFrame();if(checkScale()&&['reference','report'].includes(screenPage))drawChart();});
 window.visualViewport?.addEventListener('resize',checkScale);
 window.addEventListener('beforeunload',e=>{if(screenPage==='run'){e.preventDefault();e.returnValue='';}});
+window.addEventListener('storage',e=>{
+  if(storageFailed||(e.key!==null&&e.key!=='vstlab.history.v1'))return;
+  historyRuns=read('history.v1',[]);
+  const ids=new Set(historyRuns.map(r=>r.id));
+  for(const id of pickedRuns)if(!ids.has(id))pickedRuns.delete(id);
+  if(screenPage==='history'){render();return;}
+  if(screenPage==='report'&&!ids.has(result.id)){result=null;goto('history');return;}
+  const count=select('#mast .count');if(count)count.textContent=historyRuns.length;
+});
 window.addEventListener('DOMContentLoaded',()=>{if(document.documentElement.dataset.assetError)return;setup={...defaults,...read('setup.v1',{})};render();});
 

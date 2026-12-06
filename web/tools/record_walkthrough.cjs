@@ -86,7 +86,7 @@ async function record(browser,mobile){
    await next();await distance();mark(meter?'对比敏感度 · 校准模式作答':'对比敏感度 · 估算模式作答');
    assert(await loc('#letters-input').count());let pairs=0;const threshold=16;
    while(await loc('#letters-input').count()){
-    const letters=await loc('.letter').evaluateAll(els=>els.map(e=>({ch:String.fromCharCode(65+Math.round(parseFloat(e.style.backgroundPositionX)/4)),gray:Number(e.style.backgroundColor.match(/\d+/)[0])})));
+    const letters=await loc('.letter').evaluateAll(els=>els.map(e=>({ch:String.fromCharCode(65+Math.round(parseFloat(e.style.getPropertyValue('--glyph-x'))/4)),gray:Number(e.style.getPropertyValue('--ink').match(/\d+/)[0])})));
     const ans=255-letters[0].gray>=threshold?letters.map(x=>x.ch).join(''):'AA';
     if(!pairs){await press(loc('#letters-input'));}else assert(await loc('#letters-input').evaluate(e=>e===document.activeElement),'Input lost focus after a trial');
     await pause(280);await p.keyboard.type(ans,{delay:130});await pause(180);

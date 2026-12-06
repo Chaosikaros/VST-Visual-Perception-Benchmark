@@ -20,6 +20,8 @@ Run all three tests on a computer or phone without installing Unity. Look at the
 
 The result page explains your score and marks it on the [study dataset](Dataset/summary.csv) boxplots for naked-eye vision, Quest 3, Quest Pro and Vision Pro. For a score within the test range, select a device and lighting condition to see where you rank alongside its 12 study participants. Runs stay in your browser. Download a **PNG** of the report or the raw trials as **CSV** or **JSON**.
 
+In **My results**, select individual runs or the whole list. Export them as one CSV, one JSON file or a ZIP containing a PNG report for each run. You can also delete the selected records from this browser.
+
 When comparing your own headsets against naked-eye vision, change only the viewing device. Keep the screen, brightness, room lighting and viewing distance fixed. Comparisons across people or with the paper also depend on how closely those conditions match.
 
 **Run locally.** After cloning or downloading the repository, open `web/index.html` for offline use. To test a phone over the same Wi-Fi, run `python web/serve.py --lan` on your computer and open the printed **Phone** address.

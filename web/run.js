@@ -28,7 +28,7 @@ function newStimulus(){
 function elapsed(){return Math.round(performance.now()-wip.startMs);}
 function letterPair(){
   const cap=wip.letterPx,gray=255-wip.b.level;
-  return `<div class="letters" aria-hidden="true" style="gap:${cap*.5}px">${Array.from(wip.target,c=>`<span class="letter" style="height:${cap}px;width:${cap*100/90}px;background-color:rgb(${gray},${gray},${gray});background-position:${(c.charCodeAt(0)-65)*4}% 0"></span>`).join('')}</div>`;
+  return `<div class="letters" aria-hidden="true" style="gap:${cap*.5}px">${Array.from(wip.target,c=>`<span class="letter" style="height:${cap}px;width:${cap*100/90}px;--ink:rgb(${gray},${gray},${gray});--glyph-x:${(c.charCodeAt(0)-65)*4}%"></span>`).join('')}</div>`;
 }
 function runView(){
   const heading=`<div class="testbar"><div>${bar('Measurement in progress','正在测量')}<h1>${title(test)}</h1></div>${btn('exit',t('End early','提前退出'),'textbtn')}</div>`;
@@ -115,6 +115,7 @@ function finish(){
   const recordedSetup={...setup};
   if(test!=='acuity'){delete recordedSetup.px;delete recordedSetup.scaleMethod;delete recordedSetup.cardOrientation;}
   result={schemaVersion:1,protocol:test==='contrast'?'vst-web-4':color?'vst-web-3':'vst-web-2',id:new Date().toISOString()+'-'+Math.random().toString(36).slice(2,7),test,metric,startedAt:wip.start,endedAt:new Date().toISOString(),durationMs:elapsed(),setup:recordedSetup,screen:wip.env,calibration,...summary,bound:stop,finalLevel:color?null:b.level,raw:wip.logs};
+  if(!storageFailed)historyRuns=read('history.v1',historyRuns);
   historyRuns.unshift(result);storageFailed=!write('history.v1',historyRuns);wip=null;openReport(result);
 }
 

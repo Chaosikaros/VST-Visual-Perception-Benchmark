@@ -39,14 +39,14 @@
     const url=URL.createObjectURL(blob),a=document.createElement('a');
     a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
   }
-  async function screenshot(node,name){
+  async function screenshot(node){
     const chart=node.querySelector('canvas');
     // Embed the already drawn plot so its device-pixel backing store survives DOM cloning.
     const data=chart.toDataURL('image/png');
     const c=await html2canvas(node,{scale:Math.min(2,Math.max(1,devicePixelRatio)),backgroundColor:'#ffffff',logging:false,
-      onclone:doc=>{const ch=doc.querySelector('#report canvas');const img=doc.createElement('img');img.src=data;img.className=ch.className;ch.replaceWith(img);}});
+      onclone:(doc,clone)=>{const ch=clone.querySelector('canvas');const img=doc.createElement('img');img.src=data;img.className=ch.className;ch.replaceWith(img);}});
     const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));
-    if(!blob)throw Error('PNG encoding failed');download(blob,name);
+    if(!blob)throw Error('PNG encoding failed');return blob;
   }
   globalThis.VSTReport={draw,download,screenshot};
 })();
