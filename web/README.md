@@ -26,6 +26,11 @@ Open the printed **Phone** address for the computer's Wi-Fi interface. If severa
 
 ## Protocol
 
+### Before testing
+
+- **Check the acuity range with your own eyes first.** View the calibrated E directly, wearing your usual glasses or contacts if needed. The smallest E has one device pixel per stroke. On a screen with low pixel density, or at a short viewing distance, that stroke can still be easy to resolve. If you pass the smallest level, the reported logMAR is a bound. To test finer detail at the study distance of 1 m, use a display with higher pixel density, recalibrate the E and repeat the direct-view run before testing headsets.
+- **Match conditions for logCS and 100-hue.** Ambient light and the light emitted by the screen jointly affect contrast and color judgments. For each test, keep the observer, physical screen, viewing distance, room lighting, screen brightness and color mode the same while switching headsets. Turn off automatic brightness and adaptive color settings. If you repeat the comparison later, record these settings so you can reproduce them.
+
 Record the observer, display, viewing device and lighting. When wearing a headset, view the same physical screen through passthrough. Use both eyes, keep vision correction consistent and stabilize head position. A helper or an external keyboard allows the observer to stay at the measured distance while responding. Take breaks and vary the order of the devices to reduce practice and fatigue effects.
 
 | Test | Setup and interaction | Reported score |
