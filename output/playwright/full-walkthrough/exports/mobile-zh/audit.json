@@ -1,0 +1,111 @@
+{
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "language": "zh-CN",
+  "marks": [
+    {
+      "ms": 472,
+      "title": "工作台"
+    },
+    {
+      "ms": 2607,
+      "title": "视力 · 银行卡校准与距离"
+    },
+    {
+      "ms": 7648,
+      "title": "视力 · 逐题作答"
+    },
+    {
+      "ms": 17586,
+      "title": "视力 · 结果与导出"
+    },
+    {
+      "ms": 22480,
+      "title": "对比敏感度 · 使用亮度计（模拟读数）"
+    },
+    {
+      "ms": 28965,
+      "title": "对比敏感度 · 校准模式作答"
+    },
+    {
+      "ms": 36035,
+      "title": "对比敏感度 · 结果与导出"
+    },
+    {
+      "ms": 40962,
+      "title": "对比敏感度 · 跳过亮度计"
+    },
+    {
+      "ms": 44421,
+      "title": "对比敏感度 · 估算模式作答"
+    },
+    {
+      "ms": 51600,
+      "title": "对比敏感度 · 结果与导出"
+    },
+    {
+      "ms": 56640,
+      "title": "100-Hue · 显示设置与距离"
+    },
+    {
+      "ms": 59519,
+      "title": "100-Hue · 排列第 1 组"
+    },
+    {
+      "ms": 66577,
+      "title": "100-Hue · 排列第 2 组"
+    },
+    {
+      "ms": 72342,
+      "title": "100-Hue · 排列第 3 组"
+    },
+    {
+      "ms": 78980,
+      "title": "100-Hue · 排列第 4 组"
+    },
+    {
+      "ms": 86730,
+      "title": "100-Hue · 结果与导出"
+    },
+    {
+      "ms": 91965,
+      "title": "历史记录与参考箱线图"
+    }
+  ],
+  "runs": [
+    {
+      "file": "acuity",
+      "score": 0.27242433310636976,
+      "metric": "logMAR",
+      "rank": 13,
+      "events": 34,
+      "method": "card"
+    },
+    {
+      "file": "cs-meter",
+      "score": 0.9736710612776509,
+      "metric": "logCS",
+      "rank": 13,
+      "events": 9,
+      "method": "luminance-meter"
+    },
+    {
+      "file": "cs-estimate",
+      "score": 0.863778090806872,
+      "metric": "logCS",
+      "rank": 13,
+      "events": 9,
+      "method": "srgb"
+    },
+    {
+      "file": "hue",
+      "score": 16,
+      "metric": "TES",
+      "rank": 8,
+      "events": 64
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,758 @@
+{
+  "schemaVersion": 1,
+  "protocol": "vst-web-3",
+  "id": "2026-12-06T08:29:51.060Z-kmo1a",
+  "test": "color",
+  "metric": "TES",
+  "startedAt": "2026-12-06T08:29:22.999Z",
+  "endedAt": "2026-12-06T08:29:51.060Z",
+  "durationMs": 28061,
+  "setup": {
+    "device": "eyes",
+    "other": "",
+    "observer": "SIM-QA",
+    "display": "Simulated mobile display",
+    "ambient": "normal",
+    "bright": "100",
+    "lux": "572",
+    "notes": "模拟输入，仅用于流程测试。",
+    "distanceMethod": "tape",
+    "distance": 50
+  },
+  "screen": {
+    "dpr": 2,
+    "width": 390,
+    "zoom": 1,
+    "screenWidth": 390,
+    "screenHeight": 844
+  },
+  "calibration": {
+    "monitorChecked": true
+  },
+  "value": 16,
+  "initialOrder": [
+    [
+      1,
+      19,
+      14,
+      12,
+      10,
+      7,
+      17,
+      5,
+      6,
+      2,
+      13,
+      9,
+      3,
+      11,
+      4,
+      8,
+      21,
+      18,
+      15,
+      20,
+      16,
+      22
+    ],
+    [
+      23,
+      30,
+      26,
+      34,
+      39,
+      36,
+      33,
+      40,
+      31,
+      42,
+      38,
+      24,
+      29,
+      32,
+      27,
+      37,
+      41,
+      35,
+      43,
+      28,
+      25,
+      44
+    ],
+    [
+      45,
+      49,
+      61,
+      53,
+      58,
+      55,
+      46,
+      64,
+      51,
+      47,
+      48,
+      50,
+      57,
+      63,
+      54,
+      59,
+      52,
+      62,
+      65,
+      56,
+      60,
+      66
+    ],
+    [
+      67,
+      79,
+      83,
+      81,
+      80,
+      85,
+      73,
+      69,
+      70,
+      87,
+      71,
+      74,
+      72,
+      77,
+      75,
+      86,
+      78,
+      68,
+      76,
+      84,
+      82,
+      88
+    ]
+  ],
+  "finalOrder": [
+    [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    [
+      23,
+      24,
+      25,
+      26,
+      27,
+      29,
+      28,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44
+    ],
+    [
+      45,
+      46,
+      47,
+      48,
+      49,
+      51,
+      50,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66
+    ],
+    [
+      67,
+      68,
+      69,
+      70,
+      71,
+      73,
+      72,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88
+    ]
+  ],
+  "bound": null,
+  "finalLevel": null,
+  "raw": [
+    {
+      "event": "move",
+      "elapsedMs": 1095,
+      "tray": 1,
+      "capId": 2,
+      "fromPosition": 10,
+      "toPosition": 2
+    },
+    {
+      "event": "move",
+      "elapsedMs": 1463,
+      "tray": 1,
+      "capId": 3,
+      "fromPosition": 13,
+      "toPosition": 3
+    },
+    {
+      "event": "move",
+      "elapsedMs": 1835,
+      "tray": 1,
+      "capId": 4,
+      "fromPosition": 15,
+      "toPosition": 4
+    },
+    {
+      "event": "move",
+      "elapsedMs": 2229,
+      "tray": 1,
+      "capId": 5,
+      "fromPosition": 11,
+      "toPosition": 5
+    },
+    {
+      "event": "move",
+      "elapsedMs": 2598,
+      "tray": 1,
+      "capId": 7,
+      "fromPosition": 10,
+      "toPosition": 6
+    },
+    {
+      "event": "move",
+      "elapsedMs": 2982,
+      "tray": 1,
+      "capId": 6,
+      "fromPosition": 12,
+      "toPosition": 7
+    },
+    {
+      "event": "move",
+      "elapsedMs": 3330,
+      "tray": 1,
+      "capId": 8,
+      "fromPosition": 16,
+      "toPosition": 8
+    },
+    {
+      "event": "move",
+      "elapsedMs": 3696,
+      "tray": 1,
+      "capId": 9,
+      "fromPosition": 15,
+      "toPosition": 9
+    },
+    {
+      "event": "move",
+      "elapsedMs": 4100,
+      "tray": 1,
+      "capId": 10,
+      "fromPosition": 13,
+      "toPosition": 10
+    },
+    {
+      "event": "move",
+      "elapsedMs": 4483,
+      "tray": 1,
+      "capId": 11,
+      "fromPosition": 16,
+      "toPosition": 11
+    },
+    {
+      "event": "move",
+      "elapsedMs": 4867,
+      "tray": 1,
+      "capId": 12,
+      "fromPosition": 14,
+      "toPosition": 12
+    },
+    {
+      "event": "move",
+      "elapsedMs": 5230,
+      "tray": 1,
+      "capId": 13,
+      "fromPosition": 16,
+      "toPosition": 13
+    },
+    {
+      "event": "move",
+      "elapsedMs": 5601,
+      "tray": 1,
+      "capId": 14,
+      "fromPosition": 15,
+      "toPosition": 14
+    },
+    {
+      "event": "move",
+      "elapsedMs": 5966,
+      "tray": 1,
+      "capId": 15,
+      "fromPosition": 19,
+      "toPosition": 15
+    },
+    {
+      "event": "move",
+      "elapsedMs": 6310,
+      "tray": 1,
+      "capId": 16,
+      "fromPosition": 21,
+      "toPosition": 16
+    },
+    {
+      "event": "move",
+      "elapsedMs": 6645,
+      "tray": 1,
+      "capId": 17,
+      "fromPosition": 18,
+      "toPosition": 17
+    },
+    {
+      "event": "move",
+      "elapsedMs": 6996,
+      "tray": 1,
+      "capId": 18,
+      "fromPosition": 20,
+      "toPosition": 18
+    },
+    {
+      "event": "move",
+      "elapsedMs": 7344,
+      "tray": 1,
+      "capId": 20,
+      "fromPosition": 21,
+      "toPosition": 20
+    },
+    {
+      "event": "move",
+      "elapsedMs": 8213,
+      "tray": 2,
+      "capId": 24,
+      "fromPosition": 12,
+      "toPosition": 2
+    },
+    {
+      "event": "move",
+      "elapsedMs": 8571,
+      "tray": 2,
+      "capId": 25,
+      "fromPosition": 21,
+      "toPosition": 3
+    },
+    {
+      "event": "move",
+      "elapsedMs": 8966,
+      "tray": 2,
+      "capId": 26,
+      "fromPosition": 5,
+      "toPosition": 4
+    },
+    {
+      "event": "move",
+      "elapsedMs": 9361,
+      "tray": 2,
+      "capId": 27,
+      "fromPosition": 16,
+      "toPosition": 5
+    },
+    {
+      "event": "move",
+      "elapsedMs": 9744,
+      "tray": 2,
+      "capId": 29,
+      "fromPosition": 15,
+      "toPosition": 6
+    },
+    {
+      "event": "move",
+      "elapsedMs": 10116,
+      "tray": 2,
+      "capId": 28,
+      "fromPosition": 21,
+      "toPosition": 7
+    },
+    {
+      "event": "move",
+      "elapsedMs": 10498,
+      "tray": 2,
+      "capId": 31,
+      "fromPosition": 14,
+      "toPosition": 9
+    },
+    {
+      "event": "move",
+      "elapsedMs": 10863,
+      "tray": 2,
+      "capId": 32,
+      "fromPosition": 17,
+      "toPosition": 10
+    },
+    {
+      "event": "move",
+      "elapsedMs": 11245,
+      "tray": 2,
+      "capId": 33,
+      "fromPosition": 14,
+      "toPosition": 11
+    },
+    {
+      "event": "move",
+      "elapsedMs": 11614,
+      "tray": 2,
+      "capId": 35,
+      "fromPosition": 20,
+      "toPosition": 13
+    },
+    {
+      "event": "move",
+      "elapsedMs": 11981,
+      "tray": 2,
+      "capId": 36,
+      "fromPosition": 15,
+      "toPosition": 14
+    },
+    {
+      "event": "move",
+      "elapsedMs": 12365,
+      "tray": 2,
+      "capId": 37,
+      "fromPosition": 19,
+      "toPosition": 15
+    },
+    {
+      "event": "move",
+      "elapsedMs": 12712,
+      "tray": 2,
+      "capId": 38,
+      "fromPosition": 19,
+      "toPosition": 16
+    },
+    {
+      "event": "move",
+      "elapsedMs": 13113,
+      "tray": 2,
+      "capId": 41,
+      "fromPosition": 20,
+      "toPosition": 19
+    },
+    {
+      "event": "move",
+      "elapsedMs": 13951,
+      "tray": 3,
+      "capId": 46,
+      "fromPosition": 7,
+      "toPosition": 2
+    },
+    {
+      "event": "move",
+      "elapsedMs": 14303,
+      "tray": 3,
+      "capId": 47,
+      "fromPosition": 10,
+      "toPosition": 3
+    },
+    {
+      "event": "move",
+      "elapsedMs": 14679,
+      "tray": 3,
+      "capId": 48,
+      "fromPosition": 11,
+      "toPosition": 4
+    },
+    {
+      "event": "move",
+      "elapsedMs": 15035,
+      "tray": 3,
+      "capId": 51,
+      "fromPosition": 11,
+      "toPosition": 6
+    },
+    {
+      "event": "move",
+      "elapsedMs": 15395,
+      "tray": 3,
+      "capId": 50,
+      "fromPosition": 12,
+      "toPosition": 7
+    },
+    {
+      "event": "move",
+      "elapsedMs": 15779,
+      "tray": 3,
+      "capId": 52,
+      "fromPosition": 17,
+      "toPosition": 8
+    },
+    {
+      "event": "move",
+      "elapsedMs": 16145,
+      "tray": 3,
+      "capId": 53,
+      "fromPosition": 10,
+      "toPosition": 9
+    },
+    {
+      "event": "move",
+      "elapsedMs": 16546,
+      "tray": 3,
+      "capId": 54,
+      "fromPosition": 16,
+      "toPosition": 10
+    },
+    {
+      "event": "move",
+      "elapsedMs": 16917,
+      "tray": 3,
+      "capId": 55,
+      "fromPosition": 13,
+      "toPosition": 11
+    },
+    {
+      "event": "move",
+      "elapsedMs": 17280,
+      "tray": 3,
+      "capId": 56,
+      "fromPosition": 20,
+      "toPosition": 12
+    },
+    {
+      "event": "move",
+      "elapsedMs": 17678,
+      "tray": 3,
+      "capId": 57,
+      "fromPosition": 16,
+      "toPosition": 13
+    },
+    {
+      "event": "move",
+      "elapsedMs": 18100,
+      "tray": 3,
+      "capId": 58,
+      "fromPosition": 15,
+      "toPosition": 14
+    },
+    {
+      "event": "move",
+      "elapsedMs": 18464,
+      "tray": 3,
+      "capId": 59,
+      "fromPosition": 18,
+      "toPosition": 15
+    },
+    {
+      "event": "move",
+      "elapsedMs": 18811,
+      "tray": 3,
+      "capId": 60,
+      "fromPosition": 21,
+      "toPosition": 16
+    },
+    {
+      "event": "move",
+      "elapsedMs": 19181,
+      "tray": 3,
+      "capId": 62,
+      "fromPosition": 20,
+      "toPosition": 18
+    },
+    {
+      "event": "move",
+      "elapsedMs": 19734,
+      "tray": 3,
+      "capId": 63,
+      "fromPosition": 20,
+      "toPosition": 19
+    },
+    {
+      "event": "move",
+      "elapsedMs": 20597,
+      "tray": 4,
+      "capId": 68,
+      "fromPosition": 18,
+      "toPosition": 2
+    },
+    {
+      "event": "move",
+      "elapsedMs": 20945,
+      "tray": 4,
+      "capId": 69,
+      "fromPosition": 9,
+      "toPosition": 3
+    },
+    {
+      "event": "move",
+      "elapsedMs": 21453,
+      "tray": 4,
+      "capId": 70,
+      "fromPosition": 10,
+      "toPosition": 4
+    },
+    {
+      "event": "move",
+      "elapsedMs": 21811,
+      "tray": 4,
+      "capId": 71,
+      "fromPosition": 12,
+      "toPosition": 5
+    },
+    {
+      "event": "move",
+      "elapsedMs": 22150,
+      "tray": 4,
+      "capId": 73,
+      "fromPosition": 11,
+      "toPosition": 6
+    },
+    {
+      "event": "move",
+      "elapsedMs": 22536,
+      "tray": 4,
+      "capId": 72,
+      "fromPosition": 14,
+      "toPosition": 7
+    },
+    {
+      "event": "move",
+      "elapsedMs": 22895,
+      "tray": 4,
+      "capId": 74,
+      "fromPosition": 14,
+      "toPosition": 8
+    },
+    {
+      "event": "move",
+      "elapsedMs": 23250,
+      "tray": 4,
+      "capId": 75,
+      "fromPosition": 16,
+      "toPosition": 9
+    },
+    {
+      "event": "move",
+      "elapsedMs": 23611,
+      "tray": 4,
+      "capId": 76,
+      "fromPosition": 19,
+      "toPosition": 10
+    },
+    {
+      "event": "move",
+      "elapsedMs": 23960,
+      "tray": 4,
+      "capId": 77,
+      "fromPosition": 17,
+      "toPosition": 11
+    },
+    {
+      "event": "move",
+      "elapsedMs": 24298,
+      "tray": 4,
+      "capId": 78,
+      "fromPosition": 19,
+      "toPosition": 12
+    },
+    {
+      "event": "move",
+      "elapsedMs": 24712,
+      "tray": 4,
+      "capId": 80,
+      "fromPosition": 16,
+      "toPosition": 14
+    },
+    {
+      "event": "move",
+      "elapsedMs": 25246,
+      "tray": 4,
+      "capId": 81,
+      "fromPosition": 16,
+      "toPosition": 15
+    },
+    {
+      "event": "move",
+      "elapsedMs": 25671,
+      "tray": 4,
+      "capId": 82,
+      "fromPosition": 21,
+      "toPosition": 16
+    },
+    {
+      "event": "move",
+      "elapsedMs": 26296,
+      "tray": 4,
+      "capId": 84,
+      "fromPosition": 21,
+      "toPosition": 18
+    },
+    {
+      "event": "move",
+      "elapsedMs": 26695,
+      "tray": 4,
+      "capId": 86,
+      "fromPosition": 21,
+      "toPosition": 20
+    }
+  ],
+  "comparison": {
+    "reference": "Dataset/summary.csv",
+    "light": "normal",
+    "device": "eyes",
+    "metric": "TES",
+    "referenceCount": 12,
+    "rank": {
+      "place": 8,
+      "total": 13,
+      "ties": 0
+    },
+    "approximate": false
+  }
+}

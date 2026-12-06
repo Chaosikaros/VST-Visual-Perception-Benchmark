@@ -79,6 +79,7 @@ public class VisionTestE : MonoBehaviour
     public void calibrationControl()
     {
         isVisible = !isVisible;
+        if (isVisible && sizeText != null) sizeText.text = "Target: 24 mm";
         saveButton.SetActive(isVisible);
         resetButton.SetActive(isVisible);
         verticalSlider.gameObject.SetActive(isVisible);
@@ -124,6 +125,7 @@ public class VisionTestE : MonoBehaviour
     {
         if (target != null)
         {
+            calibratEPixel = getFinalRect();
             PlayerPrefs.SetFloat("positionX", target.transform.position.x);
             PlayerPrefs.SetFloat("positionY", target.transform.position.y);
             PlayerPrefs.SetFloat("scaleX", target.transform.localScale.x);
@@ -154,7 +156,7 @@ public class VisionTestE : MonoBehaviour
         string folderPath = Path.Combine(Application.dataPath, folderName);
 #if UNITY_ANDROID
         // 构造文件夹完整路径
-        string folderPath = Path.Combine(Application.persistentDataPath, folderName);
+        folderPath = Path.Combine(Application.persistentDataPath, folderName);
 #endif 
         // 检查文件夹是否存在
         if (!Directory.Exists(folderPath))
@@ -223,6 +225,7 @@ public class VisionTestE : MonoBehaviour
         //SaveTransformData();
         calibratEPixel = getFinalRect();
         VisualAngleDebug();
+        BenchmarkSetupGuide.Acuity(this);
         //visionChart.SetActive(false);
         resultText.gameObject.SetActive(false);
         calibrationButton.SetActive(true);
@@ -256,7 +259,7 @@ public class VisionTestE : MonoBehaviour
             // 输出新的Z值到TextMeshProUGUI组件中
             if (sizeText != null)
             {
-                sizeText.text = "E size: " + value.ToString("F2"); // "F2"格式化为显示两位小数
+                sizeText.text = "Target: 24 mm"; // "F2"格式化为显示两位小数
             }
         }
     }
@@ -431,7 +434,7 @@ public class VisionTestE : MonoBehaviour
             VATest.text = "current VA is: " + getVisualAcuity(getFinalRect()).ToString();
             string filePath = Application.dataPath + "/Recordings/VA_ID_" + userId + "_Device_" + currentDevice + "_Trail_" + currentTrail + startTime + ".csv";
 #if UNITY_ANDROID
-            string filePath = Application.persistentDataPath + "/Recordings/VA_ID_" + userId + "_Device_" + currentDevice + "_Trail_" + currentTrail + startTime + ".csv";
+            filePath = Application.persistentDataPath + "/Recordings/VA_ID_" + userId + "_Device_" + currentDevice + "_Trail_" + currentTrail + startTime + ".csv";
 #endif
             string csvContent = $"{GetTimeForFileName()},{userId},{currentDevice},{currentTrail},{interval},{target.transform.localScale.x},{minDistance},{maxDistance},{width},{height}," +
                                 $"{rightDirection},{inputDirection},{isCorrect},{getVisualAcuity(getFinalRect()).ToString()}\n";
@@ -528,7 +531,7 @@ public class VisionTestE : MonoBehaviour
     {
         string visionDataPath = Application.dataPath + "/VisionAll/VisionData.csv";
 #if UNITY_ANDROID
-        string visionDataPath = Application.persistentDataPath + "/VisionAll/VisionData.csv";
+        visionDataPath = Application.persistentDataPath + "/VisionAll/VisionData.csv";
 #endif
         string visionDataContent = $"{userId},{currentDevice},{currentDistance:F2},{VA}\n";
 

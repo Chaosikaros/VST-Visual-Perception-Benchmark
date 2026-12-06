@@ -1,0 +1,54 @@
+name: Deploy VST Lab to Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'web/**'
+      - 'Dataset/summary.csv'
+      - 'Assets/StreamingAssets/colors.json'
+      - 'LICENSE'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check scoring and reference data
+        run: |
+          node --test web/tests/core.test.cjs
+          python3 web/tools/build_reference.py --check
+      - name: Prepare the static site
+        run: |
+          mkdir -p _site/data
+          cp web/index.html web/style.css web/*.js LICENSE _site/
+          cp web/data/palette.js web/data/reference.js _site/data/
+          cp -R web/assets web/vendor _site/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

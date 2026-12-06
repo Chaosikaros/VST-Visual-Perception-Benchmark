@@ -85,13 +85,14 @@ public class ContrastController : MonoBehaviour
         });
 
         CreateDirectoryIfNotExist("Recordings");
+        BenchmarkSetupGuide.Contrast();
     }
 
     private void CreateDirectoryIfNotExist(string folderName)
     {
         string folderPath = Path.Combine(Application.dataPath, folderName);
 #if UNITY_ANDROID
-        string folderPath = Path.Combine(Application.persistentDataPath, folderName);
+        folderPath = Path.Combine(Application.persistentDataPath, folderName);
 #endif
 
         if (!Directory.Exists(folderPath))
@@ -118,7 +119,7 @@ public class ContrastController : MonoBehaviour
         {
             string filePath = Application.dataPath + "/Recordings/VCS_ID_" + userId + "_Device_" + currentDevice + "_Trail_" + currentTrail + startTime + ".csv";
 #if UNITY_ANDROID
-            string filePath = Application.persistentDataPath + "/Recordings/VCS_ID_" + userId + "_Device_" + currentDevice + "_Trail_" + currentTrail + startTime + ".csv";
+            filePath = Application.persistentDataPath + "/Recordings/VCS_ID_" + userId + "_Device_" + currentDevice + "_Trail_" + currentTrail + startTime + ".csv";
 #endif
             string csvContent = $"{GetTimeForFileName()},{userId},{currentDevice},{currentTrail},{interval},{currentContrast},{minContrast},{maxContrast}," +
                                 $"{correctLetters},{userInput},{isCorrect},{contrastSensetive}\n";

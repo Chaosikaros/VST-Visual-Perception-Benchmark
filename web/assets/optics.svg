@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="290" viewBox="0 0 540 290" fill="none">
+<defs>
+ <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#94c5b8" opacity=".35"/></pattern>
+ <linearGradient id="glass" x2=".9" y2=".8" gradientUnits="objectBoundingBox"><stop stop-color="#d6ffbd" stop-opacity=".55"/><stop offset=".4" stop-color="#76d9b3" stop-opacity=".15"/><stop offset=".7" stop-color="#4d958c" stop-opacity=".38"/><stop offset="1" stop-color="#c9efb4" stop-opacity=".61"/></linearGradient>
+ <linearGradient id="rays"><stop stop-color="#d4ffad" stop-opacity=".05"/><stop offset=".55" stop-color="#d4ffad" stop-opacity=".19"/><stop offset="1" stop-color="#d4ffad" stop-opacity=".025"/></linearGradient>
+</defs>
+<path fill="url(#dots)" d="M0 0h540v290H0z"/>
+<g stroke="#78a498" stroke-width=".8"><path stroke-dasharray="4 7" d="m20 187 497-73M219 22v236M355 28v216"/><path d="m17 35 5-1m-2-2v5m486 209h6m-3-3v6M95 226h6m-3-3v6"/></g>
+<g fill="url(#rays)"><path d="m75 135 136-85 141 39 131 34-131 56-131 62-146-64z"/></g>
+<g stroke="#b6edaa" stroke-width=".9" opacity=".85"><path d="m76 132 135-82 145 40 128 34-133 60-130 57-145-61"/><path opacity=".7" d="m76 157 143-58 134 18 131 7-132 33-130 39-146-39"/><path stroke-dasharray="5 5" d="m76 157 408-33"/></g>
+<g transform="rotate(-10 219 145)" stroke="#c3e8c4"><ellipse cx="216" cy="145" rx="36" ry="100" fill="#35706a"/><ellipse cx="222" cy="145" rx="36" ry="100" fill="url(#glass)"/><ellipse cx="222" cy="145" rx="30" ry="93" stroke-opacity=".6"/><path d="M222 46c-12 20-16 65-13 103s13 74 20 88" opacity=".62"/></g>
+<g transform="rotate(-10 353 132)" stroke="#c3e8c4"><ellipse cx="349" cy="132" rx="24" ry="69" fill="#2c5856"/><ellipse cx="355" cy="132" rx="24" ry="69" fill="url(#glass)"/><ellipse cx="356" cy="132" rx="20" ry="63" stroke-opacity=".65"/></g>
+<g transform="matrix(.7,-.11,.07,.96,42,104)"><rect width="78" height="103" rx="4" fill="#1a4141" stroke="#93b9a5"/><path d="M15 25h46v10H25v10h32v10H25v10h36v10H15z" fill="#dbf4c9"/></g>
+<circle cx="484" cy="124" r="3.5" fill="#e1f6b8"/><circle cx="484" cy="124" r="9" stroke="#b7dfb0"/>
+<g stroke="#84ae9b" stroke-width=".8"><path d="M76 211v26h55M248 72l32-39h34m56 155 22 23h38"/><path d="m94 269 366-53m-366 49v8m366-61v8"/></g>
+</svg>

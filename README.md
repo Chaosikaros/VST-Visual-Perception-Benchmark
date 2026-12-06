@@ -6,6 +6,24 @@
 
 A low-cost, accessible framework for measuring and comparing the visual perception performance of Video See-Through (VST) head-mounted displays (HMDs) against natural human vision.
 
+## Browser version
+
+**[Open VST Lab on GitHub Pages](https://chaosikaros.github.io/VST-Visual-Perception-Benchmark/)** · [Browser guide](web/README.md) · [GitHub Pages setup](web/README.md#github-pages)
+
+Run all three tests on a computer or phone without installing Unity. Look at the physical screen directly or through a headset in passthrough mode. The interface starts in English. 点击右上角的 **中文** 即可切换语言。
+
+| Test | What to do | How to read the score |
+| --- | --- | --- |
+| Visual acuity | Match the full bank-card outline to a standard card, or use a ruler to set the calibration E to 24 mm. From 1 m away, indicate which way the E points. | Lower **logMAR** means finer detail was resolved. |
+| Contrast sensitivity | Read pairs of gray letters at 1 m. With a luminance meter, measure the 11 gray patches from 0.0 (white) to 1.0 (black). Each patch can fill the screen. | Higher **logCS** means a smaller contrast difference was detected. Without meter readings, the score is an ideal sRGB estimate. |
+| 100 Hue | At 50 cm, arrange the square color caps in all four trays, then submit once. Use a calibrated monitor for the closest comparison with the study. | Lower **Total Error Score (TES)** means fewer ordering errors. A perfect order scores zero. |
+
+The result page explains your score and marks it on the [study dataset](Dataset/summary.csv) boxplots for naked-eye vision, Quest 3, Quest Pro and Vision Pro. For a score within the test range, select a device and lighting condition to see where you rank alongside its 12 study participants. Runs stay in your browser. Download a **PNG** of the report or the raw trials as **CSV** or **JSON**.
+
+When comparing your own headsets against naked-eye vision, change only the viewing device. Keep the screen, brightness, room lighting and viewing distance fixed. Comparisons across people or with the paper also depend on how closely those conditions match.
+
+**Run locally.** After cloning or downloading the repository, open `web/index.html` for offline use. To test a phone over the same Wi-Fi, run `python web/serve.py --lan` on your computer and open the printed **Phone** address.
+
 ## Overview
 
 Video see-through (VST) technology aims to seamlessly blend virtual and physical worlds by reconstructing reality through cameras. However, it remains unclear how close these systems are to replicating natural human vision across varying environmental conditions. This benchmark provides a standardized method to quantify the perceptual gap between VST headsets and the human eye.
@@ -49,7 +67,7 @@ Color vision assesses the ability to distinguish different hues and perceive acc
 
 A lower error score indicates better color discrimination ability.
 
-## Installation
+## Unity installation
 
 ### Requirements
 - **Unity 6000.0.39f1 or later**
@@ -65,7 +83,7 @@ A lower error score indicates better color discrimination ability.
    - `Contrast sensitivity test.unity`
    - `Color vision test.unity`
 
-## How to Use
+## Using the Unity version
 
 ### General Workflow
 
@@ -96,10 +114,10 @@ All tests follow a similar workflow:
 **How to Use**:
 1. Launch the `Visual acuity test` scene
 2. **Calibration** (first-time setup):
-   - Click "Calibration" button
+   - Follow the opening guide and choose "Adjust the E" to open calibration
    - Adjust the vertical and horizontal sliders to center the E optotype
-   - Adjust the **Size slider** on the right until the letter "E" has a **physical height of 2.4 cm** on the screen
-   - Click "Save" to store calibration settings
+   - Adjust the **Size slider** until all four edges and corners of a standard bank card match the full green outline (85.60 × 53.98 mm). Hold the card in the orientation shown. If the card cannot fit on screen, measure the full **24 mm** E with a ruler
+   - Click "Save" to store the measured size, then confirm the viewing distance and environmental conditions. Use "Calibration" to recheck the size after changing displays.
 3. **Testing**:
    - Maintain a viewing distance of **1 meter** from the screen
    - Configure participant ID, device, and trial
@@ -119,8 +137,9 @@ All tests follow a similar workflow:
 
 **How to Use**:
 1. Launch the `Contrast sensitivity test` scene
-2. **Calibration** (first-time setup):
-   - Ensure the display brightness is set to 100%
+2. **Screen luminance setup**
+   - Disable automatic brightness. The study used the Pixel 3 XL at 100% brightness.
+   - For calibrated logCS, use a screen luminance meter to measure the white background and letter gray levels in cd/m² on the physical stimulus screen. Keep the display settings and room lighting fixed. See the [study calibration method and Figure 4](https://arxiv.org/html/2601.02805v2#S2.SS4.SSS1).
 3. **Testing**:
    - Maintain a viewing distance of **1 meter** from the screen
    - Configure participant ID, device, and trial
@@ -129,7 +148,7 @@ All tests follow a similar workflow:
 5. Type the two letters you see using your keyboard
 6. The contrast level will adjust based on your responses using a bisection method
 7. Continue until the test determines your contrast sensitivity threshold
-8. Perform **Grayscale vs Weber Contrast** calibration later to ensure accurate contrast conversion
+8. Unity saves virtual contrast values. For a physical logCS score, convert the threshold gray level using the measured luminance curve and calculate `−log10((Lwhite − Lletter) / Lwhite)`. The [browser version](web/README.md) can apply your readings during scoring.
 
 **Output**: See [Output Format](#output-format) section below.
 
@@ -154,7 +173,7 @@ All tests follow a similar workflow:
 
 ## Output Format
 
-All test results are saved as CSV files in the following locations:
+Unity saves test results as CSV files in the following locations:
 - **PC**: `Assets/Recordings/`
 - **Android**: `Application.persistentDataPath/Recordings/`
 

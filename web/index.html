@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102f31">
+<title>VST Lab · Visual perception benchmark</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<script>
+window.addEventListener('error',function(e){
+  if(e.target && (e.target.tagName==='SCRIPT'||e.target.rel==='stylesheet'))document.documentElement.dataset.assetError='1';
+},true);
+window.addEventListener('load',function(){
+  var status=document.getElementById('startup');
+  if(!status)return;
+  status.textContent='Some files could not load. Reload the page to try again. 部分文件未能加载，请刷新重试。';
+  document.getElementById('retry').hidden=false;
+});
+</script>
+<link rel="stylesheet" href="style.css">
+<script defer src="data/reference.js"></script>
+<script defer src="data/palette.js"></script>
+<script defer src="core.js"></script>
+<script defer src="reports.js"></script>
+<script defer src="vendor/html2canvas.min.js"></script>
+<script defer src="app.js"></script>
+<script defer src="luminance.js"></script><script defer src="setup.js"></script><script defer src="run.js"></script><script defer src="results.js"></script>
+</head>
+<body>
+<header id="mast"></header>
+<main id="main" tabindex="-1"><div class="panel"><p id="startup" role="status">Loading VST Lab… 正在加载…</p><button id="retry" type="button" class="btn" hidden onclick="location.reload()">Reload / 重新加载</button></div></main>
+<footer id="foot"></footer>
+<noscript>This benchmark requires JavaScript. 本测试需要启用 JavaScript。</noscript>
+</body>
+</html>

@@ -160,6 +160,7 @@ public class GridGenerator : MonoBehaviour
         });
         LoadColorsFromJson();
         GenerateGrid();
+        BenchmarkSetupGuide.ColorVision();
     }
 
     void LoadColorsFromJson()

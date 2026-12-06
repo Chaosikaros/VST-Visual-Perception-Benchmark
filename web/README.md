@@ -1,0 +1,82 @@
+# VST Lab in the browser
+
+[Open VST Lab on GitHub Pages](https://chaosikaros.github.io/VST-Visual-Perception-Benchmark/) on a computer or phone. For offline use, download the repository and open `web/index.html` in a desktop browser. No build, package installation, CDN or backend is required. English is the initial language. Switch to 中文 at any point, including during a test. Results and language preference are stored in this browser profile. Download important runs before clearing browser data. The hosted site and local copies have separate histories.
+
+## GitHub Pages
+
+1. In the repository's **Settings → Pages → Build and deployment**, select **GitHub Actions** as the source. See [GitHub's publishing instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-with-a-custom-github-actions-workflow).
+2. Push the [deployment workflow](../.github/workflows/pages.yml) and the `web/` directory to `main`. The workflow checks the scoring tests and the study reference data before publishing. To publish again manually, open **Actions → Deploy VST Lab to Pages → Run workflow** and select `main`.
+3. Open the deployment URL shown in the workflow. For a fork, the default address is `https://<owner>.github.io/<repository>/`. The site opens directly at that address, without a `/web/` suffix.
+
+The deployment contains the browser app, its bundled reference data and license notices. The Unity project, local test recordings and browser verification tools stay outside the site. Participant responses stay on the device that ran the test.
+
+## Open it on a phone
+
+Place the phone and computer on the same trusted Wi-Fi. From the repository root, run
+
+```shell
+python web/serve.py --lan
+```
+
+Open the printed **Phone** address for the computer's Wi-Fi interface. If several addresses appear, use its local Wi-Fi IPv4 address. The default port is 8000; `--port 8080` selects another. Windows may ask to allow incoming connections on the private network. Only the contents of `web/` are served. There is no upload endpoint. Stop the server with Ctrl+C. Omit `--lan` to serve only on the local computer.
+
+也可以在电脑上双击 `index.html` 离线运行。手机与电脑连接同一可信 Wi-Fi 后，在项目根目录运行上面的命令，手机浏览器打开输出的 **Phone** 地址。在页面右上角切换中文。视力测试可用标准银行卡或直尺校准 E 的尺寸，对比敏感度测试可选用亮度计校准实体屏幕灰阶，用卷尺设置观看距离。没有卷尺时可用银行卡和一根无弹性的绳子估测距离。
+
+## Protocol
+
+Record the observer, display, viewing device and lighting. When wearing a headset, view the same physical screen through passthrough. Use both eyes, keep vision correction consistent and stabilize head position. A helper or an external keyboard allows the observer to stay at the measured distance while responding. Take breaks and vary the order of the devices to reduce practice and fatigue effects.
+
+| Test | Setup and interaction | Reported score |
+| --- | --- | --- |
+| Visual acuity | Adjust the entire 5 × 5 E to 24 mm using a standard bank card or a physical ruler. Each gap is 4.8 mm at calibration. Measure 100 cm from eyes to screen. Choose one of the four directions on every trial using the arrow keys or the direction pad. | logMAR from the calibrated angular size of one stroke. Smaller is better. |
+| Contrast sensitivity | View fixed-size Sloan letter pairs at 100 cm. Enter both letters on every trial, guessing when unsure. Disable auto-brightness. Optionally use a screen luminance meter to measure white and gray patches. | With a meter, logCS uses measured screen luminance. Without a meter, the score and rank are labeled as ideal sRGB estimates. Larger logCS is better. |
+| Color discrimination | Use a color-calibrated monitor at 50 cm for the closest study comparison. Four trays contain 22 positions each, including fixed endpoints. All four trays are on screen together. Select a square cap and its new position in the same tray, or drag it with a mouse. On a narrow display each tray wraps after 11 squares. Submit once to score all four trays. | TES, calculated with the Unity neighbor-error formula over the 20 movable caps per tray. Zero is a perfectly ordered sequence. |
+
+**Visual acuity calibration with a bank card.** Hold a standard [ID-1 card](https://www.iso.org/standard/70483.html) against the display in the orientation shown. Adjust the full 85.60 × 53.98 mm outline until its four outer edges and rounded corners match the card. Rotate the frame if needed. If your card cannot fit completely, use a ruler. The app uses `24 × matched pixels / 53.98` as the E height in CSS pixels. The ruler option lets you measure the full E directly. Repeat calibration after changing the display or zoom.
+
+**Viewing distance.** Use a tape measure for the study distance. The optional card-and-cord method gives an estimate. On a non-stretch cord, mark eleven 85.60 mm long edges and one 53.98 mm short edge, then use the marked length for acuity or contrast (99.6 cm) or fold it in half for hue (49.8 cm). The setup and downloads record the method and the distance used in scoring.
+
+**Optional contrast calibration.** Select each swatch from 0.0 (white) to 1.0 (black) in steps of 0.1 and record all eleven luminance readings on the physical source screen in cd/m². The highlighted swatch, preview and full-screen field all use the same nearest 8-bit RGB code. Each exported calibration point includes the paper grayscale (`paperGray`), displayed RGB channel value (`gray`) and meter reading (`cdM2`). Older runs remain available in history. The web test uses measured values at recorded gray codes and linear interpolation between adjacent readings elsewhere. The [study](https://arxiv.org/pdf/2601.02805v2#page=6) used the same sampling positions and a quadratic fit specific to the Pixel 3 XL. Reuse readings only when the physical screen, brightness setting, display mode and lighting remain unchanged. The web letters stay 68 CSS pixels high during the test. Their physical height varies with the screen and zoom.
+
+On a small screen, choose **Show patch full screen** before aiming the meter. The selected gray fills the screen, or the browser page when native fullscreen is unavailable. Tap anywhere or press Esc to return and enter the reading. Keep the patch size consistent across gray levels and comparison runs.
+
+Acuity uses protocol `vst-web-2` and contrast uses `vst-web-4`. Hue runs with four simultaneously displayed trays use `vst-web-3`. Previous results remain available to view and export. The within-setup comparison groups runs from the same protocol.
+
+The browser adapts the Unity bisections to the distinct levels the screen can request. Acuity requires eight correct orientations in succession at a given size. It tests integer device-pixel stroke widths and reports the smallest passed width. Contrast requires one correct pair per level and tests integer sRGB gray codes. The score is −log10((Lwhite − Lletter) / Lwhite). Without meter readings, the app models relative luminance with the ideal sRGB transfer function. Passing the most difficult level or failing the easiest returns a bound and suppresses exact ranking. The browser records the level actually shown for each response. A changed display scale or viewport width during an acuity or contrast run requires a fresh calibration. If you move the window to another display, remeasure even when the browser reports identical dimensions.
+
+The study used a Pixel 3 XL at 100% brightness for acuity and contrast, and a calibrated monitor for hue ordering. Nominal screen brightness percentages do not match luminance across devices. In the [study protocol](https://arxiv.org/html/2601.02805v2), ambient illuminance averaged approximately 572 lux and 117 lux at eye level. For comparisons between participants or sites, control the physical display, stimulus size, measured luminance, room illumination, viewing distance and device settings. For a personal headset comparison, keep these conditions fixed and switch only the viewing device. The resulting difference still depends on the tested lighting and display. The browser does not measure brightness, distance or illuminance automatically.
+
+## Results and downloads
+
+The results page overlays the current score on four boxplots for the selected lighting group. All distributions come from [Dataset/summary.csv](../Dataset/summary.csv). See the [data notes](data/README.md) for source mapping and boxplot conventions. The two lighting groups are independent. The “My results” page keeps completed runs and the report lists previous runs with matching recorded settings when available.
+
+The leaderboard inserts the current score among the 12 observations of one selected device and light condition. Rank equals one plus the count of strictly better observations. It uses unrounded scores and assigns the same place to ties. A completed, in-range result therefore has a rank out of 13. Changing the reference selectors changes the comparison and leaves the recorded run intact. For unmeasured lighting the chart initially shows the normal-light group. For a custom headset the default device reference is naked eye. The report flags mismatched conditions. This small study reference does not represent a global user ranking or a clinical norm. The app marks contrast ranks from uncalibrated screens as approximate. Even with a meter, interpreting the rank requires comparable physical testing conditions.
+
+- **PNG** captures the result, interpretation, selected comparison, rank and chart in the active language.
+- **JSON** preserves setup, calibration, viewport, timestamps, raw responses and timings, the final score, any range limit and the selected reference group. Meter-calibrated contrast runs include the raw gray/luminance pairs, white and target luminance and how the threshold luminance was obtained. Hue runs include initial and final orders and each move.
+- **CSV** includes setup and result fields alongside one record per response or move. Hue runs also contain four tray-order records. Exported text is quoted and spreadsheet formula prefixes are escaped.
+
+## Verification and maintenance
+
+From the repository root, run
+
+```shell
+node --test web/tests/core.test.cjs
+python web/tools/build_reference.py --check
+```
+
+For the optional browser regression check, run `node web/tools/check_ui.cjs` with Playwright available to Node and Chrome installed. It opens the local file, checks both card orientations, exercises all four hue trays on desktop and mobile viewports, and verifies all three downloads. Run `node web/tools/check_contrast_ui.cjs` to exercise both photometry modes, rendered letter gray levels and exports. Set `VST_URL` to test a running server instead.
+
+To record the entire benchmark in English on desktop and in Chinese on an emulated touch device, run the preview server, set `VST_URL` to its address, then run the following commands. The recorder uses a temporary browser profile for each device. It submits simulated responses and luminance readings, saves all downloads and checks the reports. The export check requires Pillow. Packaging requires FFmpeg and ffprobe.
+
+```shell
+node web/tools/check_startup.cjs
+node web/tools/record_walkthrough.cjs output/playwright/full-walkthrough
+python web/tools/verify_walkthrough.py output/playwright/full-walkthrough
+python web/tools/package_walkthrough.py output/playwright/full-walkthrough
+```
+
+Open `output/playwright/full-walkthrough/index.html` for both recordings with chapter controls and the downloadable audit data.
+
+Rebuild the reference distributions with `python web/tools/build_reference.py`. Rebuild the offline stimulus strip and palette from the Unity project with `python web/tools/build_stimuli.py` (requires Pillow). See [asset notices and font licence](assets/NOTICE.md).
+
