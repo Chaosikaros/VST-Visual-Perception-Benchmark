@@ -8,7 +8,7 @@ A low-cost, accessible framework for measuring and comparing the visual percepti
 
 ## Browser version
 
-**[Open VST Lab on GitHub Pages](https://chaosikaros.github.io/VST-Visual-Perception-Benchmark/)** · [Browser guide](web/README.md) · [GitHub Pages setup](web/README.md#github-pages)
+**Open VST Lab** · [https://chaosikaros.github.io/VST-Visual-Perception-Benchmark/web/](https://chaosikaros.github.io/VST-Visual-Perception-Benchmark/web/) · [Browser guide](web/README.md) · [GitHub Pages setup](web/README.md#github-pages)
 
 Run all three tests on a computer or phone without installing Unity. Look at the physical screen directly or through a headset in passthrough mode. The interface starts in English. 点击右上角的 **中文** 即可切换语言。
 

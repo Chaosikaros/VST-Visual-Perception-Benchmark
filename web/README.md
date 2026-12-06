@@ -1,12 +1,12 @@
 # VST Lab in the browser
 
-[Open VST Lab on GitHub Pages](https://chaosikaros.github.io/VST-Visual-Perception-Benchmark/) on a computer or phone. For offline use, download the repository and open `web/index.html` in a desktop browser. No build, package installation, CDN or backend is required. English is the initial language. Switch to 中文 at any point, including during a test. Results and language preference are stored in this browser profile. Download important runs before clearing browser data. The hosted site and local copies have separate histories.
+[Open VST Lab on GitHub Pages](https://chaosikaros.github.io/VST-Visual-Perception-Benchmark/web/) on a computer or phone. For offline use, download the repository and open `web/index.html` in a desktop browser. No build, package installation, CDN or backend is required. English is the initial language. Switch to 中文 at any point, including during a test. Results and language preference are stored in this browser profile. Download important runs before clearing browser data. The hosted site and local copies have separate histories.
 
 ## GitHub Pages
 
 1. In the repository's **Settings → Pages → Build and deployment**, select **GitHub Actions** as the source. See [GitHub's publishing instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-with-a-custom-github-actions-workflow).
 2. Push the [deployment workflow](../.github/workflows/pages.yml) and the `web/` directory to `main`. The workflow checks the scoring tests and the study reference data before publishing. To publish again manually, open **Actions → Deploy VST Lab to Pages → Run workflow** and select `main`.
-3. Open the deployment URL shown in the workflow. For a fork, the default address is `https://<owner>.github.io/<repository>/`. The site opens directly at that address, without a `/web/` suffix.
+3. Open `https://<owner>.github.io/<repository>/web/` to launch the app. The project root also redirects there.
 
 The deployment contains the browser app, its bundled reference data and license notices. The Unity project, local test recordings and browser verification tools stay outside the site. Participant responses stay on the device that ran the test.
 

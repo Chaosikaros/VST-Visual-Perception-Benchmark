@@ -29,10 +29,17 @@ jobs:
           python3 web/tools/build_reference.py --check
       - name: Prepare the static site
         run: |
-          mkdir -p _site/data
-          cp web/index.html web/style.css web/*.js LICENSE _site/
-          cp web/data/palette.js web/data/reference.js _site/data/
-          cp -R web/assets web/vendor _site/
+          mkdir -p _site/web/data
+          cp LICENSE _site/
+          cp web/index.html web/style.css web/*.js _site/web/
+          cp web/data/palette.js web/data/reference.js _site/web/data/
+          cp -R web/assets web/vendor _site/web/
+          cat > _site/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en"><head><meta charset="utf-8"><title>VST Lab</title>
+          <meta http-equiv="refresh" content="0; url=./web/"></head>
+          <body><a href="./web/">Open VST Lab</a></body></html>
+          HTML
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
