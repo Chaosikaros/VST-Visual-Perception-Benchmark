@@ -10,16 +10,22 @@ function scoreText(r){return boundPrefix(r)+fmt(r.value,r.metric);}
 function scoreLabel(r){if(r.metric!=='logCS')return r.metric;return meterUsed(r)?t('Meter-calibrated logCS','亮度计校准 logCS'):t('Estimated logCS','估算 logCS');}
 function dateText(v){return new Date(v).toLocaleString(lang==='en'?'en-GB':'zh-CN',{dateStyle:'medium',timeStyle:'short'});}
 function resultMeaning(r){
+  if(r.metric==='logMAR'&&r.search){
+    const stroke=Number(r.finalLevel.toFixed(4));
+    return t(`The estimated E stroke is ${stroke} device pixels, or ${r.mar.toFixed(3)} arcmin at ${r.setup.distance} cm. Small strokes use antialiasing. Lower logMAR means finer detail.`,`估算的 E 笔画宽度为 ${stroke} 个设备像素，在 ${r.setup.distance} 厘米处对应 ${r.mar.toFixed(3)} 角分。小 E 使用抗锯齿绘制。logMAR 越低，表示能辨认的细节越精细。`);
+  }
+  const gray=Number(r.gray?.toFixed(4));
   if(r.metric==='logMAR')return t(`A complete E stroke subtended ${r.mar.toFixed(2)} arcmin at ${r.setup.distance} cm at the reported level. Smaller logMAR values mean finer detail was resolved.`,`在 ${r.setup.distance} 厘米处，报告级别的 E 单笔视角为 ${r.mar.toFixed(2)} 角分。logMAR 越小，表示可分辨的细节越精细。`);
   if(r.metric==='logCS'&&meterUsed(r)){
     const f=x=>Number(x.toPrecision(6)),exact=r.targetLuminanceSource==='measured';
-    return t(`At threshold, white measured ${f(r.backgroundCdM2)} cd/m². Letter gray ${r.gray} had a luminance of ${f(r.targetCdM2)} cd/m² (${exact?'meter reading':'interpolated from meter readings'}). This gives a Weber contrast magnitude of ${f(100*r.weberMagnitude)}%. Higher logCS means fainter letters could be read.`,`阈值处的白底实测亮度为 ${f(r.backgroundCdM2)} cd/m²，字母灰阶 ${r.gray} 的亮度为 ${f(r.targetCdM2)} cd/m²（${exact?'直接测量':'由相邻实测点插值'}），对应的韦伯对比度绝对值为 ${f(100*r.weberMagnitude)}%。logCS 越高，表示能读出的字母对比度越低。`);
+    return t(`At threshold, white measured ${f(r.backgroundCdM2)} cd/m². The luminance curve gives gray ${gray} a value of ${f(r.targetCdM2)} cd/m² (${exact?'meter reading':'interpolated from meter readings'}). This gives a Weber contrast magnitude of ${f(100*r.weberMagnitude)}%. Higher logCS means fainter letters could be read.`,`阈值处的白底实测亮度为 ${f(r.backgroundCdM2)} cd/m²，亮度曲线上灰阶 ${gray} 对应 ${f(r.targetCdM2)} cd/m²（${exact?'直接测量':'由相邻实测点插值'}），对应的韦伯对比度绝对值为 ${f(100*r.weberMagnitude)}%。logCS 越高，表示能读出的字母对比度越低。`);
   }
-  if(r.metric==='logCS')return t(`The reported letter level was gray ${r.gray} on white (255). Its estimated Weber contrast magnitude is ${(r.nominalWeber*100).toFixed(2)}% under an ideal sRGB response. Higher logCS means fainter letters could be read.`,`报告级别的字母灰阶为 ${r.gray}，白色背景为 255。按理想 sRGB 响应估算，韦伯对比度绝对值为 ${(r.nominalWeber*100).toFixed(2)}%。logCS 越高，表示能读出对比度越低的字母。`);
+  if(r.metric==='logCS')return t(`The reported letter level was gray ${gray} on white (255). Its estimated Weber contrast magnitude is ${(r.nominalWeber*100).toFixed(2)}% under an ideal sRGB response. Higher logCS means fainter letters could be read.`,`报告级别的字母灰阶为 ${gray}，白色背景为 255。按理想 sRGB 响应估算，韦伯对比度绝对值为 ${(r.nominalWeber*100).toFixed(2)}%。logCS 越高，表示能读出对比度越低的字母。`);
   return t('TES sums the ordering errors between neighboring caps across all four trays. Zero is a completely ordered sequence. Lower scores indicate closer hue ordering.','TES 是四组色块相邻位置的排列错误总分。完全正确的色序得 0 分，分数越低，说明排列越接近目标色序。');
 }
 function limitText(r){
   if(!r.bound)return '';
+  if(r.search&&r.bound==='best')return t('You passed every tested level. The score marks the hardest virtual stimulus you passed. A rank requires a bracketed threshold.','你通过了所有测试级别。此分数标记已通过的最难虚拟刺激。确定阈值两侧的级别后才能排名。');
   return r.bound==='best'?t('You passed the finest level this setup can display. The value is a display limit. Your threshold may be better, so an exact rank is unavailable.','你通过了当前设置能显示的最精细一级。数值代表显示极限，真实阈值可能更好，因此不提供确切排名。'):t('The easiest level was not passed. The value marks the limit of the tested range. An exact threshold and rank are unavailable.','未通过最容易的一级。该数值仅标记测试范围的边界，无法确定确切阈值与排名。');
 }
 function studyWarning(metric,r=null){
@@ -57,7 +63,7 @@ function leaderboard(r,cohort){
   return '<details class="board" data-html2canvas-ignore><summary>'+t('See the reference leaderboard','查看参考组排行榜')+'</summary><p class="small muted">'+t('Rank uses unrounded values. Observation numbers label the displayed study scores and do not identify participants.','排名使用未舍入数值。研究记录编号仅用于区分显示的分数，不代表参与者身份。')+'</p><table><thead><tr><th>'+t('Rank','名次')+'</th><th>'+t('Entry','记录')+'</th><th>'+r.metric+'</th></tr></thead><tbody>'+rows.join('')+'</tbody></table></details>';
 }
 function personal(r){
-  const previous=historyRuns.filter(x=>x.id!==r.id&&x.protocol===r.protocol&&x.test===r.test&&x.setup.observer===r.setup.observer&&['ambient','distance','distanceMethod','bright','lux','display','notes'].every(k=>String(x.setup[k])===String(r.setup[k]))&&(r.test==='color'||(r.protocol==='vst-web-4'?x.calibration.method===r.calibration.method&&JSON.stringify(x.calibration.points)===JSON.stringify(r.calibration.points)&&x.calibration.letterHeightCssPx===r.calibration.letterHeightCssPx:x.setup.px===r.setup.px))&&x.screen.dpr===r.screen.dpr && x.screen.screenWidth===r.screen.screenWidth&&x.screen.screenHeight===r.screen.screenHeight);
+  const previous=historyRuns.filter(x=>x.id!==r.id&&x.protocol===r.protocol&&x.test===r.test&&x.setup.observer===r.setup.observer&&['ambient','distance','distanceMethod','bright','lux','display','notes'].every(k=>String(x.setup[k])===String(r.setup[k]))&&(r.test==='color'||(r.test==='contrast'&&['vst-web-4','vst-web-5'].includes(r.protocol)?x.calibration.method===r.calibration.method&&JSON.stringify(x.calibration.points)===JSON.stringify(r.calibration.points)&&x.calibration.letterHeightCssPx===r.calibration.letterHeightCssPx:x.setup.px===r.setup.px))&&x.screen.dpr===r.screen.dpr && x.screen.screenWidth===r.screen.screenWidth&&x.screen.screenHeight===r.screen.screenHeight);
   if(!previous.length)return '';
   return `<section class="panel"><h3>${t('Other runs with the same recorded setup','相同记录条件下的其他测试')}</h3><p class="sub small">${t('Check that the observer, physical screen and lighting actually stayed the same. Blank fields cannot verify a match.','请确认实际观察者、屏幕和照明保持一致。留空的记录项无法验证条件相同。')}</p><div class="tablewrap"><table><thead><tr><th>${t('Device','设备')}</th><th>${scoreLabel(r)}</th><th>${t('Date','时间')}</th></tr></thead><tbody>${previous.map(p=>`<tr><td>${chars(viewing(p.setup))}</td><td>${scoreText(p)}</td><td>${dateText(p.endedAt)}</td></tr>`).join('')}</tbody></table></div></section>`;
 }
@@ -69,7 +75,7 @@ function reportCard(r,light,device){
   const sameLight=r.setup.ambient===light,sameDevice=r.setup.device===device;
   const caveat=sameLight&&sameDevice?'':t('The selected reference group differs from your recorded conditions or your lighting was unmeasured. Treat this rank as exploratory.','所选参照组与实际记录条件不同，或本次光照未测量。此排名仅供探索性参考。');
   return `<article class="paper"><div class="reporthead"><div>${bar('VST Lab / result record','VST Lab / 测试记录')}<h2>${title(r.test)}</h2></div><span class="small muted">${dateText(r.endedAt)}</span></div><p class="sub small">${chars(setupSummary(r.setup))}</p>${notes?`<p class="small muted">${notes}</p>`:''}<div class="metrics"><div><strong>${scoreText(r)}</strong><small>${scoreLabel(r)}</small></div><div><strong>${r.bound?'—':'#'+rank.place+' / '+rank.total}</strong><small>${approximate?t('Approximate reference rank','估算参考排名'):t('Reference rank','参考组排名')} · ${cohort}</small></div></div>
-  <p>${resultMeaning(r)}</p><p class="small" style="margin-top:8px">${interpretation}</p>${caveat?`<p class="small notice" style="margin-top:10px">${caveat}</p>`:''}${leaderboard(r,selected)}<hr class="line">${chartBlock(r,light)}<hr class="line"><p class="small">${studyWarning(r.metric,r)}</p><p class="small muted" style="margin-top:7px">${t('Research use only. Reference data from Wang et al., ISMAR 2026 · Dataset/summary.csv.','仅供研究使用。参考来源为 Wang 等人的 ISMAR 2026 研究及 Dataset/summary.csv。')}</p></article>`;
+  <p>${resultMeaning(r)}</p>${r.search&&r.metric==='logCS'?`<p class="small">${t('The score uses the requested virtual gray. Nearby requests can produce the same luminance on your screen.','分数按请求的虚拟灰阶计算。屏幕可能把相邻的请求显示为相同亮度。')}</p>`: ''}<p class="small" style="margin-top:8px">${interpretation}</p>${caveat?`<p class="small notice" style="margin-top:10px">${caveat}</p>`:''}${leaderboard(r,selected)}<hr class="line">${chartBlock(r,light)}<hr class="line"><p class="small">${studyWarning(r.metric,r)}</p><p class="small muted" style="margin-top:7px">${t('Research use only. Reference data from Wang et al., ISMAR 2026 · Dataset/summary.csv.','仅供研究使用。参考来源为 Wang 等人的 ISMAR 2026 研究及 Dataset/summary.csv。')}</p></article>`;
 }
 function reportView(){
   const r=result;
@@ -87,6 +93,7 @@ function comparisonFor(r,{light,device}){
 }
 function csvRows(r,comparison){
   const meta={protocol:r.protocol,run:r.id,test:r.test,metric:r.metric,finalScore:r.value,rangeLimit:r.bound,startedAt:r.startedAt,endedAt:r.endedAt,durationMs:r.durationMs,...r.setup,...r.calibration,...r.screen,referenceLight:comparison.light,referenceDevice:comparison.device,referenceRank:comparison.rank?.place,rankDenominator:comparison.rank?.total,referenceRankApproximate:comparison.approximate};
+  if(r.search)Object.assign(meta,{finalLevel:r.finalLevel,levelUnit:r.search.levelUnit,searchTolerance:r.search.tolerance,finalFailedLevel:r.search.failedLevel,finalPassedLevel:r.search.passedLevel});
   if(r.metric==='logCS')Object.assign(meta,{thresholdGray:r.gray,thresholdWeberMagnitude:r.weberMagnitude??r.nominalWeber,thresholdBackgroundCdM2:r.backgroundCdM2,thresholdTargetCdM2:r.targetCdM2,thresholdLuminanceSource:r.targetLuminanceSource});
   const raw=[...r.raw];
   if(r.test==='color')for(let i=0;i<4;i++)raw.push({event:'trayOrder',tray:i+1,initialOrder:r.initialOrder[i],finalOrder:r.finalOrder[i]});

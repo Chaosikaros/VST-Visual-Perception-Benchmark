@@ -55,8 +55,16 @@ for device in ["desktop-en", "mobile-zh"]:
             score = sum(abs(x - t[i-1]) + abs(x - t[i+1]) - 2 for t in replay for i, x in enumerate(t) if 0 < i < 21)
         else:
             passed = [e["level"] for e in events if e["correct"] and (stem != "acuity" or e["streakBefore"] == 7)]
-            threshold = min(passed)
-            assert threshold == run["finalLevel"] == 1 + max(e["level"] for e in events if not e["correct"])
+            passed_level = min(passed)
+            failed_level = max(e["level"] for e in events if not e["correct"])
+            threshold = run["finalLevel"]
+            if run["protocol"] == "vst-web-5":
+                search = run["search"]
+                assert failed_level == search["failedLevel"] and passed_level == search["passedLevel"]
+                assert 0 < passed_level - failed_level < search["tolerance"]
+                close(threshold, (failed_level + passed_level) / 2)
+            else:
+                assert threshold == passed_level == 1 + failed_level
             if stem == "acuity":
                 cal = run["calibration"]
                 gap = threshold / run["screen"]["dpr"] * cal["eHeightMm"] / cal["eHeightCssPx"]

@@ -6,20 +6,28 @@
   const cardFromE=ePx=>ePx*cardShortMm/eMm;
   const cardDistanceCm=test=>(11*cardLongMm+cardShortMm)/(test==='color'?20:10);
   const validResponse=(test,value)=>typeof value==='string'&&(test==='acuity'?['up','down','left','right'].includes(value):test==='contrast'&&/^[A-Z]{2}$/.test(value));
-  // An integer level is a device-pixel stroke width, or an 8-bit grayscale decrement.
-  function staircase(max, first, required){
-    return {max,level:Math.max(1,Math.min(max,first)),required,fail:0,pass:max+1,streak:0,done:false,bound:null};
+  // Levels are requested stroke widths or gray decrements, both continuous.
+  // Null marks an endpoint for which the observer has given no verdict.
+  function staircase(max, first, required, tolerance){
+    return {max,level:Math.min(max,first),required,tolerance,fail:null,pass:null,streak:0,done:false,bound:null};
   }
   function answer(b,correct){
     if(b.done)throw Error('Completed staircase');
     if(correct && ++b.streak<b.required)return;
     if(correct)b.pass=b.level; else b.fail=b.level;
     b.streak=0;
-    if(b.pass-b.fail<=1){
-      b.done=true;
-      b.bound=b.pass===1?'best':b.pass>b.max?'worst':null;
-      b.level=Math.min(b.max,b.pass);
-    }else b.level=Math.floor((b.pass+b.fail)/2);
+    const low=b.fail??0,high=b.pass??b.max;
+    if(high-low>=b.tolerance){
+      b.level=(low+high)/2;
+      return;
+    }
+    if(b.pass===null && low<b.max){
+      b.level=b.max; // Test the easiest stimulus before reporting a one-sided limit.
+      return;
+    }
+    b.done=true;
+    b.bound=b.fail===null?'best':b.pass===null?'worst':null;
+    b.level=b.bound?(b.pass??b.fail):(low+high)/2;
   }
   function acuity(stroke, dpr, calibratedPx, distanceCm){
     const gapMm=stroke/dpr*24/calibratedPx;
@@ -50,7 +58,7 @@
     return '';
   }
   function contrast(level,points=null){
-    if(!Number.isInteger(level)||level<1||level>255)throw RangeError('Invalid grayscale decrement');
+    if(!Number.isFinite(level)||level<=0||level>255)throw RangeError('Invalid grayscale decrement');
     const gray=255-level;
     if(points!=null){
       if(curveIssue(points))throw RangeError('Invalid luminance calibration');

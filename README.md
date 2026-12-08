@@ -20,7 +20,7 @@ Run all three tests on a computer or phone without installing Unity. Look at the
 
 **Before comparing headsets**
 
-- **Visual acuity (logMAR).** Test your eyes first by looking directly at the screen with your usual vision correction. A low pixel density or a short viewing distance can make even the smallest E easy to resolve. If you pass that level, your vision may be finer than the setup can measure.
+- **Visual acuity (logMAR).** Test your eyes first by looking directly at the screen with your usual vision correction. The web test uses fractional E sizes. A low pixel density or a short viewing distance can blur the smallest gaps. If the four calibration Es render poorly, enlarge them and use the indicated longer distance.
 - **Contrast sensitivity (logCS) and 100-hue.** Both scores depend on ambient light and the light emitted by the screen. When comparing headsets, have the same person view the same physical screen. Keep room lighting, screen brightness, color settings and viewing distance as consistent as possible across runs of each test. Change only the headset.
 
 The result page explains your score and marks it on the [study dataset](Dataset/summary.csv) boxplots for naked-eye vision, Quest 3, Quest Pro and Vision Pro. For a score within the test range, select a device and lighting condition to see where you rank alongside its 12 study participants. Runs stay in your browser. Download a **PNG** of the report or the raw trials as **CSV** or **JSON**.

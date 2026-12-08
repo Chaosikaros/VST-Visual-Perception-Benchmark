@@ -43,7 +43,7 @@ async function record(browser,mobile){
    if(cord)await field('distanceMethod').selectOption('card-cord');
    assert(await loc('#next').isDisabled());await show(loc('.bigmeasure'),700);await check('distance');await next();await inWidth();await pause(850);
   }
-  async function report(stem,expected,length){
+  async function report(stem,length){
    await loc('#report').waitFor();mark(`${stem.startsWith('cs')?'对比敏感度':stem==='acuity'?'视力':'100-Hue'} · 结果与导出`);
    await inWidth();await show(loc('.metrics'),1150);
    await press(loc('.board summary'));await show(loc('.board .mine'),680);await press(loc('.board summary'));
@@ -52,7 +52,7 @@ async function record(browser,mobile){
     const event=p.waitForEvent('download');await click(fmt);const download=await event;assert.equal(await download.failure(),null);
     await download.saveAs(path.join(dir,stem+'.'+fmt));
    }
-   const data=JSON.parse(fs.readFileSync(path.join(dir,stem+'.json'),'utf8'));near(data.value,expected);assert.equal(data.raw.length,length);
+   const data=JSON.parse(fs.readFileSync(path.join(dir,stem+'.json'),'utf8'));assert.equal(data.raw.length,length);
    assert.equal(data.comparison.rank.total,13);assert.equal(data.bound,null);
    runs.push({file:stem,score:data.value,metric:data.metric,rank:data.comparison.rank.place,events:length,method:data.calibration.method||data.calibration.scaleMethod});
    await pause(600);await click('nav','home');return data;
@@ -69,8 +69,10 @@ async function record(browser,mobile){
    const ds=['right','down','left','up'],d=ds[(rot+(stroke>=th?0:1))%4];
    await pause(220);if(mobile)await click('dir',d);else await p.keyboard.press('Arrow'+d[0].toUpperCase()+d.slice(1));assert(++n<100);
   }
-  const mm=th/dpr*24/eHeight,cm=mobile?99.6:100;
-  const va=await report('acuity',Math.log10(2*Math.atan(mm/(2*cm*10))*180/Math.PI*60),n);assert.equal(va.finalLevel,th);
+  const va=await report('acuity',n);
+  assert(va.search.failedLevel<th && va.search.passedLevel>=th);
+  const mm=va.finalLevel/dpr*24/eHeight,cm=mobile?99.6:100;
+  near(va.value,Math.log10(2*Math.atan(mm/(2*cm*10))*180/Math.PI*60));
   for(const meter of [true,false]){
    mark(meter?'对比敏感度 · 使用亮度计（模拟读数）':'对比敏感度 · 跳过亮度计');
    await conditions('contrast','Quest 3');assert.equal(await loc('#cardGauge,[data-f=scale]').count(),0);
@@ -86,15 +88,17 @@ async function record(browser,mobile){
    await next();await distance();mark(meter?'对比敏感度 · 校准模式作答':'对比敏感度 · 估算模式作答');
    assert(await loc('#letters-input').count());let pairs=0;const threshold=16;
    while(await loc('#letters-input').count()){
-    const letters=await loc('.letter').evaluateAll(els=>els.map(e=>({ch:String.fromCharCode(65+Math.round(parseFloat(e.style.getPropertyValue('--glyph-x'))/4)),gray:Number(e.style.getPropertyValue('--ink').match(/\d+/)[0])})));
+    const letters=await loc('.letter').evaluateAll(els=>els.map(e=>({ch:String.fromCharCode(65+Math.round(parseFloat(e.style.getPropertyValue('--glyph-x'))/4)),gray:Number(e.style.getPropertyValue('--gray'))})));
     const ans=255-letters[0].gray>=threshold?letters.map(x=>x.ch).join(''):'AA';
     if(!pairs){await press(loc('#letters-input'));}else assert(await loc('#letters-input').evaluate(e=>e===document.activeElement),'Input lost focus after a trial');
     await pause(280);await p.keyboard.type(ans,{delay:130});await pause(180);
     if(mobile&&pairs%3===2)await press(loc('#pairform button'));else await p.keyboard.press('Enter');
-    assert(++pairs<=12);
+    assert(++pairs<=16);
    }
-   const expected=meter?-Math.log10((200-(160+(239-230)*40/25))/200):-Math.log10(1-((239/255+.055)/1.055)**2.4);
-   const r=await report(meter?'cs-meter':'cs-estimate',expected,pairs);assert.equal(r.gray,239);assert.equal(r.comparison.approximate,!meter);
+   const r=await report(meter?'cs-meter':'cs-estimate',pairs);
+   assert(r.search.failedLevel<threshold && r.search.passedLevel>=threshold);
+   const expected=meter?-Math.log10((200-(160+(r.gray-230)*40/25))/200):-Math.log10(1-((r.gray/255+.055)/1.055)**2.4);
+   near(r.value,expected);assert.equal(r.comparison.approximate,!meter);
   }
   mark('100-Hue · 显示设置与距离');await conditions('color','eyes');await check('scale');await next();await distance();
   const trays=loc('.hue-tray');assert.equal(await trays.count(),4);assert.equal(await loc('.cap:disabled').count(),8);
@@ -115,7 +119,7 @@ async function record(browser,mobile){
    await pause(480);
   }
   await show(loc('.hue-board'),650);await click('score');
-  const hue=await report('hue',16,moves);assert.equal(hue.finalOrder.length,4);
+  const hue=await report('hue',moves);near(hue.value,16);assert.equal(hue.finalOrder.length,4);
   mark('历史记录与参考箱线图');await click('nav','history');assert.equal(await loc('.record').count(),4);await pause(1100);
   await p.reload();await click('nav','history');assert.equal(await loc('.record').count(),4);await press(loc('.record').first());await show(loc('.metrics'),700);
   await click('nav','reference');await loc('#refMetric').selectOption('logCS');await loc('#refLight').selectOption('low');await show(loc('.chart'),1100);await inWidth();assert.deepEqual(errs,[]);

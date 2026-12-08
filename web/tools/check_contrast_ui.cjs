@@ -64,18 +64,20 @@ if(out)fs.mkdirSync(out,{recursive:true});
     await next();await p.locator('[data-check=distance]').check();await next();
     let n=0;
     while(await p.locator('#pairform').count()){
-     assert(++n<=12);
+     assert(++n<=16);
      const level=await p.evaluate(()=>wip.b.level);
      const h=await p.locator('.letter').first().boundingBox();assert.equal(h.height,68);
-     if(n===1||n===2||level===16){
+     if(n<=2||n===10){
       const gray=255-level,img=PNG.sync.read(await p.locator('.letters').screenshot());
       let low=255,hi=0;for(let i=0;i<img.data.length;i+=4){low=Math.min(low,img.data[i]);hi=Math.max(hi,img.data[i]);}
-      assert.equal(low,gray,`rendered gray ${low} vs requested ${gray}`);assert.equal(hi,255);
+      assert(Math.abs(low-gray)<=1,`raster gray ${low} vs requested ${gray}`);assert.equal(hi,255);
      }
-     const response=await p.evaluate(()=>wip.b.level>=16?wip.target:'AA');await p.locator('#letters-input').fill(response);await p.locator('#pairform button').click();
+     const response=await p.evaluate(()=>wip.b.level>=.75?wip.target:'AA');await p.locator('#letters-input').fill(response);await p.locator('#pairform button').click();
     }
-    const r=await p.evaluate(()=>result);assert.equal(r.test,'contrast');assert.equal(r.protocol,'vst-web-4');assert.equal(r.finalLevel,16);
-    const expected=meter?-Math.log10((200-(160+40*(239-230)/(255-230)))/200):-Math.log10(1-((239/255+.055)/1.055)**2.4);
+    const r=await p.evaluate(()=>result);assert.equal(r.test,'contrast');assert.equal(r.protocol,'vst-web-5');
+    assert(r.search.failedLevel<.75 && r.search.passedLevel>=.75 && r.search.passedLevel-r.search.failedLevel<.0255);
+    assert.equal(r.finalLevel,(r.search.failedLevel+r.search.passedLevel)/2);assert.equal(r.gray,255-r.finalLevel);
+    const expected=meter?-Math.log10((200-(160+40*(r.gray-230)/(255-230)))/200):-Math.log10(1-((r.gray/255+.055)/1.055)**2.4);
     assert.ok(Math.abs(r.value-expected)<1e-10);scores.push(r.value);
     assert.equal(r.calibration.letterHeightCssPx,68);assert.equal(r.calibration.method,meter?'luminance-meter':'srgb');
     const label=await p.locator('#report .metrics').innerText();
@@ -107,7 +109,7 @@ if(out)fs.mkdirSync(out,{recursive:true});
    await click('meterFull');await p.setViewportSize({width:touch?370:1000,height:730});
    await p.locator('.meter-full-field').click();await p.waitForFunction(()=>!meterOverlay);
    assert.equal(await p.locator('[data-f=meterReading]').inputValue(),'');assert(await p.locator('#setupForm .notice').isVisible());
-   assert.deepEqual(errors,[]);console.log(touch?'mobile zh':'desktop en',`gray 239, sRGB ${scores[0]}, meter ${scores[1]}, downloads OK`);await ctx.close();
+   assert.deepEqual(errors,[]);console.log(touch?'mobile zh':'desktop en',`fractional gray, sRGB ${scores[0]}, meter ${scores[1]}, downloads OK`);await ctx.close();
   }
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

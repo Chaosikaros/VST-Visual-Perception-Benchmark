@@ -26,20 +26,31 @@ test('only a direction or two letters count as a response',()=>{
   assert.equal(c.validResponse('acuity','AB'),false);
 });
 
-test('discrete bisection converges on the first passed display level, with explicit bounds', () => {
-  for (const [max, first, repetitions] of [[63,31,8],[255,255,1],[1,1,8]]) {
-    for (let threshold=1; threshold<=max+1; threshold++) {
-      const b=c.staircase(max,first,repetitions); let count=0;
-      while (!b.done && count++<128) c.answer(b,b.level>=threshold);
-      assert.ok(b.done);
-      assert.equal(b.level,Math.min(threshold,max));
-      assert.equal(b.bound,threshold===max+1?'worst':threshold===1?'best':null);
+test('virtual bisection refines fractional strokes and gray decrements and preserves one-sided limits', () => {
+  for (const [max,first,required,tolerance] of [[36,18,8,.018],[255,255,1,.0255],[27.7,18,8,.018]]) {
+    for (const threshold of [0,.38,.71,1.24,1.83,first,max-.002,max,max+1]) {
+      const b=c.staircase(max,first,required,tolerance),shown=[];
+      while(!b.done && shown.length<160){
+        assert(b.level>0 && b.level<=max);shown.push(b.level);
+        c.answer(b,b.level>=threshold);
+      }
+      assert(b.done);
+      if(threshold===0 || threshold>max){
+        assert.equal(b.bound,threshold===0?'best':'worst');
+        assert.equal(b.level,threshold===0?Math.min(...shown):max);
+        assert(shown.includes(b.level));
+      }else{
+        assert.equal(b.bound,null);
+        assert(b.fail<threshold && b.pass>=threshold && b.pass-b.fail<tolerance);
+        assert.equal(b.level,(b.fail+b.pass)/2);
+        assert(shown.includes(b.fail) && shown.includes(b.pass));
+      }
     }
   }
 });
 
 test('acuity needs eight consecutive responses at a given size',()=>{
-  const b=c.staircase(32,16,8);
+  const b=c.staircase(32,16,8,.016);
   for(let i=0;i<7;i++){c.answer(b,true);assert.equal(b.level,16);}
   c.answer(b,false);assert.equal(b.streak,0);assert.equal(b.fail,16);assert.ok(b.level>16);
 });
@@ -65,10 +76,12 @@ test('the normal E scales with distance and scores logMAR 0 at every calibrated 
   }
 });
 
-test('contrast reports the actual grayscale and inverse linear-light contrast',()=>{
+test('contrast converts fractional virtual gray to inverse linear-light contrast',()=>{
   assert.equal(c.contrast(255).value,0);
   assert.equal(c.contrast(1).gray,254);
   assert.ok(Math.abs(c.contrast(16).nominalWeber-0.1368428)<1e-6);
+  assert.equal(c.contrast(.625).gray,254.375);
+  assert(c.contrast(.625).value>c.contrast(1).value);
   for(let i=2;i<=255;i++)assert.ok(c.contrast(i).value<c.contrast(i-1).value);
 });
 
@@ -86,6 +99,10 @@ test('meter readings set the Weber threshold in cd/m², including measured black
   assert.ok(Math.abs(middle.value+Math.log10((200-middle.targetCdM2)/200))<1e-10);
   assert.notEqual(middle.value,c.contrast(30).value);
   assert.equal(c.contrast(30,points.map(p=>({...p,cdM2:p.cdM2*2}))).value,middle.value);
+  const nearWhite=c.contrast(.5,points);
+  assert.equal(nearWhite.gray,254.5);
+  assert.equal(nearWhite.targetLuminanceSource,'interpolated');
+  assert.ok(Math.abs(nearWhite.targetCdM2-(100+100*54.5/55))<1e-10);
 });
 
 test('incomplete, nonnumeric or non-increasing meter readings cannot produce a score',()=>{

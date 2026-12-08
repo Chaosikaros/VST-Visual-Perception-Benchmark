@@ -7,13 +7,13 @@ function beginRun(){
   }else if(test==='contrast'){
     wip.calibration=photometry.method==='luminance-meter'?{method:'luminance-meter',unit:'cd/m²',sampling:'paper-grayscale-11',mapping:'piecewise-linear',points:meterPoints()}:{method:'srgb',mapping:'ideal-srgb'};
     wip.letterPx=68;
-    wip.b=C.staircase(255,255,1);newStimulus();
+    wip.b=C.staircase(255,255,1,255*0.0001);newStimulus();
   }else{
     const dpr=wip.env.dpr,frame=document.createElement('div');frame.className='stimbox';main.append(frame);
     const short=Math.min(frame.clientWidth,frame.clientHeight);frame.remove();
-    const stroke=Math.max(1,Math.round(setup.px*dpr/5));
-    const max=Math.max(1,Math.min(Math.round(2*setup.px*dpr/5),Math.floor((short-4)*dpr/5)));
-    wip.b=C.staircase(max,stroke,8);newStimulus();
+    const stroke=setup.px*dpr/5;
+    const max=Math.min(2*stroke,(short-4)*dpr/5);
+    wip.b=C.staircase(max,stroke,8,stroke*0.001);newStimulus();
   }
   goto('run');
 }
@@ -28,7 +28,7 @@ function newStimulus(){
 function elapsed(){return Math.round(performance.now()-wip.startMs);}
 function letterPair(){
   const cap=wip.letterPx,gray=255-wip.b.level;
-  return `<div class="letters" aria-hidden="true" style="gap:${cap*.5}px">${Array.from(wip.target,c=>`<span class="letter" style="height:${cap}px;width:${cap*100/90}px;--ink:rgb(${gray},${gray},${gray});--glyph-x:${(c.charCodeAt(0)-65)*4}%"></span>`).join('')}</div>`;
+  return `<div class="letters" aria-hidden="true" style="gap:${cap*.5}px">${Array.from(wip.target,c=>`<span class="letter" style="height:${cap}px;width:${cap*100/90}px;--gray:${gray};--glyph-x:${(c.charCodeAt(0)-65)*4}%"></span>`).join('')}</div>`;
 }
 function runView(){
   const heading=`<div class="testbar"><div>${bar('Measurement in progress','正在测量')}<h1>${title(test)}</h1></div>${btn('exit',t('End early','提前退出'),'textbtn')}</div>`;
@@ -53,8 +53,8 @@ function runView(){
 function register(input){
   if(!wip||!C.validResponse(test,input)||!checkScale())return;
   const b=wip.b,level=b.level,dpr=wip.env.dpr,correct=input===wip.target;
-  const physical=test==='acuity'?{strokeDevicePx:level,letterCssPx:level*5/dpr,...C.acuity(level,dpr,setup.px,setup.distance)}:{digitalDecrement:level,letterHeightCssPx:wip.letterPx,...C.contrast(level,wip.calibration.points)};
-  wip.logs.push({event:'response',trial:wip.seq,at:new Date().toISOString(),elapsedMs:elapsed(),responseMs:Math.round(performance.now()-wip.trialMs),target:wip.target,response:input,correct,level,failedLevel:b.fail,passedLevel:b.pass<=b.max?b.pass:null,streakBefore:b.streak,...physical});
+  const physical=test==='acuity'?{eScale:5*level/(dpr*setup.px),strokeDevicePx:level,letterCssPx:level*5/dpr,...C.acuity(level,dpr,setup.px,setup.distance)}:{virtualContrast:level/255,digitalDecrement:level,letterHeightCssPx:wip.letterPx,...C.contrast(level,wip.calibration.points)};
+  wip.logs.push({event:'response',trial:wip.seq,at:new Date().toISOString(),elapsedMs:elapsed(),responseMs:Math.round(performance.now()-wip.trialMs),target:wip.target,response:input,correct,level,failedLevel:b.fail,passedLevel:b.pass,streakBefore:b.streak,...physical});
   C.answer(b,correct);
   if(b.done){finish();return;}
   newStimulus();
@@ -118,7 +118,8 @@ function finish(){
   if(test==='acuity'&&setup.scaleMethod==='card')Object.assign(calibration,{orientation:setup.cardOrientation,cardShortEdgeMm:C.cardShortMm,cardLongEdgeMm:C.cardLongMm,cardShortEdgeCssPx:C.cardFromE(setup.px),cardLongEdgeCssPx:setup.px*C.cardLongMm/C.eMm});
   const recordedSetup={...setup};
   if(test!=='acuity'){delete recordedSetup.px;delete recordedSetup.scaleMethod;delete recordedSetup.cardOrientation;}
-  result={schemaVersion:1,protocol:test==='contrast'?'vst-web-4':color?'vst-web-3':'vst-web-2',id:new Date().toISOString()+'-'+Math.random().toString(36).slice(2,7),test,metric,startedAt:wip.start,endedAt:new Date().toISOString(),durationMs:elapsed(),setup:recordedSetup,screen:wip.env,calibration,...summary,bound:stop,finalLevel:color?null:b.level,raw:wip.logs};
+  result={schemaVersion:1,protocol:color?'vst-web-3':'vst-web-5',id:new Date().toISOString()+'-'+Math.random().toString(36).slice(2,7),test,metric,startedAt:wip.start,endedAt:new Date().toISOString(),durationMs:elapsed(),setup:recordedSetup,screen:wip.env,calibration,...summary,bound:stop,finalLevel:color?null:b.level,raw:wip.logs};
+  if(!color)result.search={levelUnit:test==='acuity'?'device-pixel stroke':'gray decrement (0–255)',tolerance:b.tolerance,failedLevel:b.fail,passedLevel:b.pass};
   if(!storageFailed)historyRuns=read('history.v1',historyRuns);
   historyRuns.unshift(result);storageFailed=!write('history.v1',historyRuns);wip=null;openReport(result);
 }
