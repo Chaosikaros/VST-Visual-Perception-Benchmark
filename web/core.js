@@ -26,6 +26,11 @@
     const mar=2*Math.atan(gapMm/(2*distanceCm*10))*180/Math.PI*60;
     return {value:Math.log10(mar),mar,decimal:1/mar,gapMm};
   }
+  function normalEHeightCssPx(calibratedPx, distanceCm){
+    // At logMAR 0 each of the five strokes/gaps spans one arcminute.
+    const strokeMm = 2 * distanceCm * 10 * Math.tan(Math.PI / (180 * 60 * 2));
+    return 5 * strokeMm * calibratedPx / eMm;
+  }
   // The paper's Grayscale is the amount of black mixed into white. Use integer
   // tenths before rounding to the nearest 8-bit code to avoid floating-point ties.
   const meterSteps=Object.freeze(Array.from({length:11},(_,i)=>
@@ -82,7 +87,7 @@
     };
     return '\uFEFF'+[headers,...records.map(r=>headers.map(k=>r[k]))].map(a=>a.map(cell).join(',')).join('\r\n')+'\r\n';
   }
-  const api={M,cardShortMm,cardLongMm,eMm,eFromCard,cardFromE,cardDistanceCm,validResponse,staircase,answer,acuity,contrast,meterSteps,paperCurveIssue,curveIssue,hueRows,scoreRows,rank,csv};
+  const api={M,cardShortMm,cardLongMm,eMm,eFromCard,cardFromE,cardDistanceCm,validResponse,staircase,answer,acuity,normalEHeightCssPx,contrast,meterSteps,paperCurveIssue,curveIssue,hueRows,scoreRows,rank,csv};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else globalThis.VSTCore=api;
 })();
 

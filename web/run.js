@@ -111,6 +111,10 @@ function finish(){
   const summary=color?{value:C.scoreRows(wip.rows),initialOrder:wip.initial,finalOrder:wip.rows}:test==='acuity'?C.acuity(b.level,wip.env.dpr,setup.px,setup.distance):C.contrast(b.level,wip.calibration.points);
   const stop=color?null:b.bound;
   const calibration=color?{monitorChecked:true}:test==='contrast'?{...wip.calibration,letterHeightCssPx:wip.letterPx}:{scaleMethod:setup.scaleMethod,eHeightMm:C.eMm,eHeightCssPx:setup.px};
+  if(test==='acuity' && checks.renderChoice){
+    calibration.referenceDistanceCm = suggestedDistanceCm();
+    calibration.referenceEHeightCssPx = C.normalEHeightCssPx(setup.px, calibration.referenceDistanceCm);
+  }
   if(test==='acuity'&&setup.scaleMethod==='card')Object.assign(calibration,{orientation:setup.cardOrientation,cardShortEdgeMm:C.cardShortMm,cardLongEdgeMm:C.cardLongMm,cardShortEdgeCssPx:C.cardFromE(setup.px),cardLongEdgeCssPx:setup.px*C.cardLongMm/C.eMm});
   const recordedSetup={...setup};
   if(test!=='acuity'){delete recordedSetup.px;delete recordedSetup.scaleMethod;delete recordedSetup.cardOrientation;}

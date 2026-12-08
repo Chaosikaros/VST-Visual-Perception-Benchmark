@@ -52,6 +52,19 @@ test('one arcminute gap gives zero logMAR, independent of device pixel ratio',()
   }
 });
 
+test('the normal E scales with distance and scores logMAR 0 at every calibrated density',()=>{
+  assert.ok(Math.abs(c.normalEHeightCssPx(24,100)-1.45444)<0.00001);
+  for(const px of [24,91,c.eFromCard(205),250]){
+    for(const cm of [100,137,200,500]){
+      const height=c.normalEHeightCssPx(px,cm);
+      assert.ok(Math.abs(height/c.normalEHeightCssPx(px,100)-cm/100)<1e-10);
+      for(const dpr of [1,1.25,2,3]){
+        assert.ok(Math.abs(c.acuity(height*dpr/5,dpr,px,cm).value)<1e-10);
+      }
+    }
+  }
+});
+
 test('contrast reports the actual grayscale and inverse linear-light contrast',()=>{
   assert.equal(c.contrast(255).value,0);
   assert.equal(c.contrast(1).gray,254);

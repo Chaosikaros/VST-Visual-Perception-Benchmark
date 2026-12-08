@@ -55,6 +55,14 @@ main{padding:28px 0 42px;min-height:72vh}main:focus{outline:0}.hero{background:l
 
 .repo-link{display:inline-flex;align-items:center;gap:.45em;padding:8px 0;color:#d7f4bf;font-weight:650;text-underline-offset:3px}
 .repo-link:hover,.repo-link:focus-visible{color:white}
+#setupForm{min-width:0}
+.acuity-reference{margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+.reference-row{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,18px);min-height:82px;background:white;border:1px solid var(--line);border-radius:8px}
+.reference-row .optotype{shape-rendering:crispEdges}
+.reference-measure{display:flex;align-items:baseline;justify-content:space-between;gap:1em;margin:8px 0 18px}
+.reference-measure strong{font-variant-numeric:tabular-nums;color:var(--deep)}
+.reference-adjust{display:grid;gap:6px;margin-top:15px}
+.reference-adjust input{width:100%;min-height:32px;accent-color:var(--teal)}
 .history-tools{margin-bottom:18px}
 .history-pick,.history-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .history-pick label,.row-pick{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}

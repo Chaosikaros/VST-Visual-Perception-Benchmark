@@ -41,7 +41,7 @@ function render(){
   select('#mast').innerHTML=`<div class="wrap mast">${btn('nav','<img src="assets/mark.svg" alt="">VST Lab','brand','home')}<span class="divider"></span><nav aria-label="${t('Main navigation','主导航')}">${nav('home',t('Workbench','工作台'))}${nav('reference',t('Reference data','参考数据'))}${nav('history',t('My results','我的结果')+' <span class="count">'+historyRuns.length+'</span>')}</nav><div class="language" aria-label="${t('Language','语言')}">${btn('lang','EN',lang==='en'?'active':'','en','lang="en" aria-pressed="'+(lang==='en')+'"')}${btn('lang','中文',lang==='zh'?'active':'','zh','lang="zh-CN" aria-pressed="'+(lang==='zh')+'"')}</div></div>`;
   select('#foot').innerHTML=`<div class="wrap footer"><span>VST Lab <span aria-hidden="true">/</span> ${t('Visual perception benchmark','视觉感知基准测试')}</span><span>${t('Research use','研究用途')} · <a href="https://doi.org/10.1109/ISMAR70079.2026.00088" target="_blank" rel="noreferrer">ISMAR 2026</a></span></div>`;
   main.innerHTML=({home:homeView,setup:setupView,run:runView,history:historyView,reference:referenceView,report:reportView})[screenPage]();
-  if(screenPage==='setup')syncCardFrame();
+  if(screenPage==='setup'){syncCardFrame();fitReferenceSlider();}
   if(screenPage==='history')syncHistoryControls();
   if(screenPage==='run'&&test==='color')refreshSelection();
   if(screenPage==='report'||screenPage==='reference')drawChart();
@@ -62,7 +62,16 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
   if(screenPage==='history')historyChange(e.target);
-  if(screenPage==='setup' && e.target.dataset.check){checks[e.target.dataset.check]=e.target.checked;const next=select('#next');if(next)next.disabled=!checks[e.target.dataset.check];}
+  if(screenPage==='setup' && e.target.dataset.check){
+    const key = e.target.dataset.check;
+    checks[key] = e.target.checked;
+    if(test==='acuity' && key==='scale'){
+      resetReferenceCheck();
+      scaleStamp = checks.scale ? stamp() : null;
+      refreshReferenceView();
+    }
+    select('#next').disabled = stage===2 ? !displayReady() : !checks.distance;
+  }
   if(screenPage==='report'||screenPage==='reference'){
     if(e.target.id==='refLight')refLight=e.target.value;
     else if(e.target.id==='refMetric')refMetric=e.target.value;
@@ -84,9 +93,11 @@ function checkScale(){
   if(test==='contrast'&&screenPage==='setup'&&stage===2&&photometry.stamp&&!stampGood(photometry.stamp)){
     photometry.readings={};photometry.stamp=null;warn=t('Screen settings changed. Take new readings on this display.','显示设置已变化，请在当前屏幕重新测量亮度。');render();return false;
   }
-  if((screenPage==='run'||screenPage==='setup'&&stage===3)&&test!=='color'&&!stampGood(scaleStamp)){
+  const inspectingE=screenPage==='setup'&&stage===2&&test==='acuity'&&checks.scale;
+  if((screenPage==='run'||screenPage==='setup'&&stage===3||inspectingE)&&test!=='color'&&!stampGood(scaleStamp)){
     wip=null;if(test==='contrast'){photometry.readings={};photometry.stamp=null;}
     warn=test==='contrast'?t('Screen or zoom changed. Check your display settings and optional luminance readings before restarting.','屏幕或缩放已变化。请重新检查显示设置，使用亮度计时请重新测量，再开始测试。'):t('Screen size or zoom changed. Repeat the display calibration before starting a new run.','屏幕尺寸或缩放已变化。请重新校准显示尺寸，再开始新一轮测试。');
+    if(test==='acuity')resetReferenceCheck();
     stage=2;checks.scale=false;checks.distance=false;goto('setup');return false;
   }return true;
 }

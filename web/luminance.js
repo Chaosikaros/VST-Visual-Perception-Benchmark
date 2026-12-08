@@ -79,6 +79,7 @@ function photometryView(){
   <p class="small muted"><a href="https://arxiv.org/html/2601.02805v2#S2.SS4.SSS1" target="_blank" rel="noreferrer">${t('Study calibration method (§2.4.1)','论文校准方法（第 2.4.1 节）')}</a></p>`;
 }
 function displayReady(){
+  if(test==='acuity')return checks.scale && (checks.renderChoice==='clear' || (checks.renderChoice==='enlarge' && checks.referenceDistanceCm>100 && checks.referenceClear));
   return test==='contrast'?photometry.method==='srgb'||!C.paperCurveIssue(meterPoints()):checks.scale;
 }
 function recordMeterReading(el){

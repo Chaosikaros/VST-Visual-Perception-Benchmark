@@ -1,6 +1,7 @@
 const {chromium}=require('playwright');
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const path=require('node:path');
+const {PNG}=require('playwright-core/lib/utilsBundle');
 const out=process.env.VST_SCREENSHOTS;
 if(out)fs.mkdirSync(out,{recursive:true});
 const url=process.env.VST_URL||require('node:url').pathToFileURL(path.resolve(__dirname,'../index.html')).href;
@@ -33,7 +34,58 @@ for(const [width,height,touch] of [[1280,850,false],[390,844,true],[320,740,true
   }
   await check('scale'); await click('rotateCard');assert(await p.locator('#next').isDisabled());
  }
+ await check('scale');assert(await p.locator('#next').isDisabled());
+ await click('renderChoice','clear');await next();
+ assert.equal(await p.locator('[data-f=distance]').inputValue(),'100');
+ await click('back');
  await click('scaleMethod','ruler');assert.equal(await p.locator('#cardGauge').count(),0);
+ const field=k=>p.locator('[data-f="'+k+'"]');
+ const glyphs=p.locator('.reference-row svg'),ref=p.locator('#referenceDistance');
+ assert.equal(await glyphs.count(),4);
+ assert.equal(await act('renderChoice','clear').count(),0);
+ await field('scale').fill('250');await check('scale');await click('renderChoice','enlarge');
+ const slider=field('referenceDistance');
+ await slider.fill(await slider.getAttribute('max'));
+ const fits=await glyphs.evaluateAll(es=>{
+   const box=es[0].parentElement.getBoundingClientRect(),rects=es.map(e=>e.getBoundingClientRect());
+   return rects.every((r,i)=>r.left>=box.left && r.right<=box.right && r.top===rects[0].top && (!i || r.left>rects[i-1].right));
+ });
+ assert(fits,'All four Es must fit on the same line at maximum enlargement');
+ await field('scale').fill('120');assert.equal(await slider.count(),0);
+ const baseHeight=Number(await glyphs.first().getAttribute('height'));
+ await check('scale');await click('renderChoice','enlarge');
+ assert(await p.locator('[data-check=referenceClear]').isDisabled());
+ await slider.fill('250');await check('referenceClear');await slider.fill('200');
+ assert(await p.locator('#next').isDisabled());assert.equal(await ref.textContent(),'200 cm');
+ for(const [i,g] of (await glyphs.all()).entries()){
+   assert.equal(Number(await g.getAttribute('height')),2*baseHeight);
+   const png=PNG.sync.read(await g.screenshot());
+   // Read the centres of the 5 × 5 cells of each actual rasterized glyph.
+   for(let y=0;y<5;y++)for(let x=0;x<5;x++){
+     let u=x,v=y;
+     for(let turn=0;turn<i;turn++)[u,v]=[v,4-u];
+     const at=4*(Math.floor((y+.5)*png.height/5)*png.width+Math.floor((x+.5)*png.width/5));
+     assert.equal(png.data[at]<128,v%2===0 || u===0,`glyph ${i} cell ${x},${y}`);
+   }
+ }
+ await check('referenceClear');await next();
+ assert.equal(await field('distance').inputValue(),'200');assert.equal(await p.locator('.bigmeasure').textContent(),'200 cm');
+ await field('distanceMethod').selectOption('card-cord');
+ assert(Math.abs(Number(await field('distance').inputValue())-200)<2.2);
+ await field('distanceMethod').selectOption('tape');assert.equal(await field('distance').inputValue(),'200');
+ await field('distance').fill('201');await check('distance');await next();
+ while(await p.locator('.stimbox svg').count()){
+   const angle=await p.locator('.stimbox svg').evaluate(e=>parseInt(e.style.transform.slice(7)));
+   await click('dir',['right','down','left','up'][angle/90]);
+ }
+ await p.locator('#report').waitFor();
+ const saved=p.waitForEvent('download');await click('json');
+ const run=JSON.parse(fs.readFileSync(await (await saved).path(),'utf8'));
+ assert.equal(run.calibration.referenceDistanceCm,200);assert.equal(run.setup.distance,201);
+ assert.equal(run.calibration.referenceEHeightCssPx,baseHeight*2);
+ const score=gap=>Math.log10(2*Math.atan(gap/(2*2010))*180/Math.PI*60);
+ assert.ok(Math.abs(run.value-score(run.gapMm))<1e-10);
+ assert(run.raw.every(r=>Math.abs(r.value-score(r.gapMm))<1e-10));
  await click('nav','home');await click('setup','color');await next();await check('scale');await next();await check('distance');await next();
  const groups=p.locator('.hue-tray'),caps=p.locator('.cap');
  assert.equal(await groups.count(),4);assert.equal(await caps.count(),88);assert.equal(await p.locator('.cap:disabled').count(),8);

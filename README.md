@@ -14,7 +14,7 @@ Run all three tests on a computer or phone without installing Unity. Look at the
 
 | Test | What to do | How to read the score |
 | --- | --- | --- |
-| Visual acuity | Match the full bank-card outline to a standard card, or use a ruler to set the calibration E to 24 mm. From 1 m away, indicate which way the E points. | Lower **logMAR** means finer detail was resolved. |
+| Visual acuity | Match the full bank-card outline to a standard card, or use a ruler to set the calibration E to 24 mm. Inspect the four logMAR 0 Es up close. If their gaps merge, enlarge them and use the indicated viewing distance. At that distance, identify the opening direction on each trial. | Lower **logMAR** means finer detail was resolved. |
 | Contrast sensitivity | Read pairs of gray letters at 1 m. With a luminance meter, measure the 11 gray patches from 0.0 (white) to 1.0 (black). Each patch can fill the screen. | Higher **logCS** means a smaller contrast difference was detected. Without meter readings, the score is an ideal sRGB estimate. |
 | 100 Hue | At 50 cm, arrange the square color caps in all four trays, then submit once. Use a calibrated monitor for the closest comparison with the study. | Lower **Total Error Score (TES)** means fewer ordering errors. A perfect order scores zero. |
 

@@ -62,7 +62,7 @@ async function record(browser,mobile){
   await show(loc('#cardGauge'),700);
   const ePx=await loc('#cardGauge svg').evaluate(e=>e.getBoundingClientRect().height);
   const eHeight=Number(await loc('#cardGauge svg').getAttribute('height'));assert(Math.abs(ePx-eHeight)<.02);
-  await check('scale');await next();await distance(mobile);
+  await check('scale');await click('renderChoice','clear');await next();await distance(mobile);
   mark('视力 · 逐题作答');let n=0;const dpr=mobile?2:1,th=mobile?4:2;
   while(await loc('.stimbox svg').count()){
    const [rot,stroke]=await loc('.stimbox svg').evaluate(e=>[Number(e.style.transform.match(/-?\d+/)[0])/90,Number(e.getAttribute('height'))*devicePixelRatio/5]);
